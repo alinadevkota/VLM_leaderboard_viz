@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seeing the VLM Leaderboard at Scale</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #020617; color: #f8fafc; }
+    .glass { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); backdrop-filter: blur(18px); }
+    .glow { box-shadow: 0 0 50px rgba(34,211,238,0.15); }
+    .fade-up { opacity: 0; transform: translateY(26px); transition: all 0.75s ease; }
+    .fade-up.show { opacity: 1; transform: translateY(0); }
+    .card-hover { transition: transform 0.25s ease, background 0.25s ease, border 0.25s ease; }
+    .card-hover:hover { transform: translateY(-7px); background: rgba(255,255,255,0.12); border-color: rgba(103,232,249,0.55); }
+    input[type="range"] { accent-color: #67e8f9; }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+  <div class="fixed inset-0 pointer-events-none">
+    <div class="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-20 h-96 w-96 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-violet-500/20 blur-3xl"></div>
+  </div>
+
+  <header class="relative max-w-7xl mx-auto px-6 py-8 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <div class="h-10 w-10 rounded-2xl glass flex items-center justify-center">✦</div>
+      <span class="font-semibold tracking-wide">VLM Big Data Visualization</span>
+    </div>
+    <nav class="hidden md:flex gap-5 text-sm text-slate-300">
+      <a href="#story" class="hover:text-cyan-200">Story</a>
+      <a href="#dashboard" class="hover:text-cyan-200">Dashboard</a>
+      <a href="#chooser" class="hover:text-cyan-200">Model Chooser</a>
+      <a href="#dataset" class="hover:text-cyan-200">Dataset</a>
+    </nav>
+  </header>
+
+  <main class="relative">
+    <section class="max-w-7xl mx-auto px-6 pt-16 pb-24 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="fade-up">
+        <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-100 mb-6">
+          <span class="h-2 w-2 rounded-full bg-cyan-300 animate-pulse"></span>
+          Interactive data story for a Big Data Engineering course
+        </div>
+        <h1 class="text-5xl md:text-7xl font-black leading-tight tracking-tight">
+          Seeing the VLM Leaderboard
+          <span class="block bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-violet-300 bg-clip-text text-transparent">
+            at Scale
+          </span>
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed">
+          Vision-language model leaderboards are becoming too large to understand from tables alone. This interactive site shows patterns across many models, model families, and visual reasoning skills.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#dashboard" class="rounded-full bg-cyan-300 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-200 transition glow">Explore Dashboard</a>
+          <a href="#chooser" class="rounded-full border border-white/15 bg-white/5 px-6 py-3 font-semibold text-white hover:bg-white/10 transition">Try Model Chooser</a>
+        </div>
+      </div>
+
+      <div class="fade-up glass rounded-[2rem] p-5 glow">
+        <p class="text-sm text-cyan-100 mb-3">Hover chart points to inspect the trend</p>
+        <canvas id="trendChart" height="270"></canvas>
+        <p class="text-center text-sm text-slate-400 mt-3">Illustrative trend: average VLM performance is rising, but task gaps remain.</p>
+      </div>
+    </section>
+
+    <section id="story" class="max-w-7xl mx-auto px-6 py-20 fade-up">
+      <h2 class="text-3xl md:text-5xl font-black mb-6">The story</h2>
+      <p class="text-2xl md:text-4xl leading-snug text-slate-200 max-w-5xl">
+        As VLM benchmarks grow, the important question changes from <span class="text-cyan-200">“Who is ranked first?”</span> to <span class="text-fuchsia-200">“Which model is best for which visual task?”</span>
+      </p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-5" id="skillCards"></section>
+
+    <section id="dashboard" class="max-w-7xl mx-auto px-6 py-24">
+      <div class="fade-up mb-10">
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 1</p>
+        <h2 class="text-3xl md:text-5xl font-black mb-4">Large-scale VLM dashboard</h2>
+        <p class="text-slate-300 text-lg max-w-4xl">
+          Filter the leaderboard, sort by different metrics, and inspect how many models behave across multiple visual skill categories.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-[320px_1fr] gap-6">
+        <aside class="fade-up glass rounded-[2rem] p-5 h-fit">
+          <h3 class="font-bold text-xl mb-4">Controls</h3>
+
+          <label class="block text-sm text-slate-300 mb-2">Model type</label>
+          <select id="typeFilter" class="w-full mb-5 rounded-xl bg-slate-900 border border-white/15 p-3 text-white">
+            <option>All</option>
+            <option>Open-source</option>
+            <option>Proprietary</option>
+          </select>
+
+          <label class="block text-sm text-slate-300 mb-2">Model family</label>
+          <select id="familyFilter" class="w-full mb-5 rounded-xl bg-slate-900 border border-white/15 p-3 text-white">
+            <option>All</option>
+          </select>
+
+          <label class="block text-sm text-slate-300 mb-2">Rank by</label>
+          <select id="rankBy" class="w-full mb-5 rounded-xl bg-slate-900 border border-white/15 p-3 text-white">
+            <option value="average">Average score</option>
+            <option value="generalVQA">General VQA</option>
+            <option value="ocr">OCR</option>
+            <option value="chartDoc">Charts & Docs</option>
+            <option value="spatial">Spatial</option>
+            <option value="mathScience">Math & Science</option>
+            <option value="knowledge">Knowledge</option>
+            <option value="gap">Most balanced</option>
+          </select>
+
+          <label class="block text-sm text-slate-300 mb-2">How many models to show?</label>
+          <input id="topN" type="range" min="10" max="84" value="30" class="w-full" />
+          <p class="text-cyan-200 font-semibold mt-2"><span id="topNValue">30</span> models shown</p>
+
+          <div class="mt-6 rounded-2xl bg-cyan-300/10 border border-cyan-300/20 p-4 text-sm text-cyan-100">
+            This dashboard uses a large simulated leaderboard. Replace the demo rows with cleaned OpenCompass/VLMEvalKit data for final submission.
+          </div>
+        </aside>
+
+        <div class="space-y-6">
+          <div class="fade-up glass rounded-[2rem] p-5">
+            <h3 class="text-2xl font-bold mb-2">Leaderboard ranking</h3>
+            <p class="text-slate-400 mb-4">The ranking changes when you change the selected skill or filters.</p>
+            <canvas id="rankingChart" height="150"></canvas>
+          </div>
+
+          <div class="fade-up glass rounded-[2rem] p-5">
+            <h3 class="text-2xl font-bold mb-2">Skill heatmap</h3>
+            <p class="text-slate-400 mb-4">Rows are models. Columns are visual skills. Brighter cells mean higher scores.</p>
+            <div id="heatmap" class="overflow-x-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison" class="max-w-7xl mx-auto px-6 pb-24">
+      <div class="fade-up glass rounded-[2rem] p-5 md:p-8">
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 2</p>
+        <h2 class="text-3xl md:text-5xl font-black mb-4">Compare selected models</h2>
+        <p class="text-slate-300 text-lg max-w-4xl mb-6">
+          Choose models from the dropdowns. The radar chart shows their skill profiles side by side.
+        </p>
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          <select id="modelA" class="rounded-xl bg-slate-900 border border-white/15 p-3 text-white"></select>
+          <select id="modelB" class="rounded-xl bg-slate-900 border border-white/15 p-3 text-white"></select>
+          <select id="modelC" class="rounded-xl bg-slate-900 border border-white/15 p-3 text-white"></select>
+        </div>
+        <canvas id="radarChart" height="145"></canvas>
+      </div>
+    </section>
+
+    <section id="chooser" class="max-w-7xl mx-auto px-6 pb-24">
+      <div class="fade-up glass rounded-[2rem] p-5 md:p-8">
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 3</p>
+        <h2 class="text-3xl md:text-5xl font-black mb-4">Build your own VLM score</h2>
+        <p class="text-slate-300 text-lg max-w-4xl mb-8">
+          Move the sliders to decide which visual skills matter most. The website recommends the best model for your priorities.
+        </p>
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div id="weightControls" class="space-y-4"></div>
+          <div class="rounded-3xl border border-cyan-300/20 bg-cyan-300/10 p-6">
+            <h3 class="text-2xl font-black mb-4">Recommended model</h3>
+            <div id="recommendedModel" class="text-5xl font-black bg-gradient-to-r from-cyan-200 to-fuchsia-200 bg-clip-text text-transparent mb-4">-</div>
+            <p class="text-slate-300 mb-6">This ranking updates instantly when you adjust the sliders.</p>
+            <div id="customRanking" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scatter" class="max-w-7xl mx-auto px-6 pb-24">
+      <div class="fade-up glass rounded-[2rem] p-5 md:p-8">
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 4</p>
+        <h2 class="text-3xl md:text-5xl font-black mb-4">Model scale vs. performance</h2>
+        <p class="text-slate-300 text-lg max-w-4xl mb-8">
+          This scatter plot shows whether larger model families tend to have stronger average scores.
+        </p>
+        <canvas id="scatterChart" height="130"></canvas>
+      </div>
+    </section>
+
+    <section id="dataset" class="max-w-7xl mx-auto px-6 pb-28">
+      <div class="fade-up glass rounded-[2rem] p-8 md:p-10">
+        <h2 class="text-3xl md:text-5xl font-black mb-6">Dataset and preparation</h2>
+        <div class="grid md:grid-cols-2 gap-8 text-slate-300 leading-relaxed">
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Dataset source</h3>
+            <p>
+              This website is designed for VLM leaderboard-style data from OpenCompass/VLMEvalKit. The current demo includes 84 simulated model rows across 6 skill categories to demonstrate the big-data visualization design.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Data preparation</h3>
+            <p>
+              Raw benchmark scores should be grouped into audience-friendly skill categories, normalized to a 0–100 scale, filtered for missing values, and organized by model family and model type.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // const modelFamilies = ["GPT", "Gemini", "Claude", "Qwen", "InternVL", "LLaVA", "DeepSeek", "MiniCPM", "Yi", "CogVLM", "Idefics", "BLIP", "Kosmos", "PaliGemma"];
+    let modelFamilies = [];
+    
+    const skills = [
+      { key: "generalVQA", label: "General VQA", description: "Answering everyday questions about images." },
+      { key: "ocr", label: "OCR", description: "Reading text inside screenshots, documents, signs, and figures." },
+      { key: "chartDoc", label: "Charts & Docs", description: "Understanding charts, tables, PDFs, and document layouts." },
+      { key: "spatial", label: "Spatial", description: "Reasoning about positions, directions, and object relationships." },
+      { key: "mathScience", label: "Math & Science", description: "Solving diagram, science, and quantitative visual reasoning tasks." },
+      { key: "knowledge", label: "Knowledge", description: "Connecting image content with broader world knowledge." }
+    ];
+
+    function seededScore(i, j, base = 70) {
+      const wave = Math.sin(i * 1.7 + j * 2.3) * 9 + Math.cos(i * 0.9 - j * 1.1) * 6;
+      return Math.max(42, Math.min(97, Math.round(base + wave + i * 0.35 + j * 1.1)));
+    }
+
+    let models = [];
+
+    async function loadCSVData() {
+    const response = await fetch("data.csv");
+    const text = await response.text();
+
+    const lines = text.trim().split("\n");
+    const headers = lines[0].split(",").map(h => h.trim());
+
+    models = lines.slice(1).map(line => {
+        const values = line.split(",").map(v => v.trim());
+        const row = {};
+        headers.forEach((h, i) => row[h] = values[i]);
+
+        return {
+        name: row.name,
+        family: row.family,
+        type: row.type,
+        size: row.size === "Unknown" ? 50 : Number(row.size),
+        generalVQA: Number(row.generalVQA),
+        ocr: Number(row.ocr),
+        chartDoc: Number(row.chartDoc),
+        spatial: Number(row.spatial),
+        mathScience: Number(row.mathScience),
+        knowledge: Number(row.knowledge),
+        };
+    });
+
+    modelFamilies = [...new Set(models.map(m => m.family))];
+    }
+
+
+    function average(model) {
+      return Math.round(skills.reduce((sum, skill) => sum + model[skill.key], 0) / skills.length);
+    }
+
+    function gap(model) {
+      const values = skills.map(skill => model[skill.key]);
+      return Math.max(...values) - Math.min(...values);
+    }
+
+    function filteredModels() {
+      const type = document.getElementById("typeFilter").value;
+      const family = document.getElementById("familyFilter").value;
+      const topN = Number(document.getElementById("topN").value);
+      const rankBy = document.getElementById("rankBy").value;
+
+      let rows = models.filter(m => (type === "All" || m.type === type) && (family === "All" || m.family === family));
+      rows = rows.map(m => ({ ...m, average: average(m), gap: gap(m) }));
+      rows.sort((a, b) => rankBy === "gap" ? a.gap - b.gap : b[rankBy] - a[rankBy]);
+      return rows.slice(0, topN);
+    }
+
+    let trendChart, rankingChart, radarChart, scatterChart;
+    const chartTextColor = "rgba(255,255,255,0.75)";
+    const gridColor = "rgba(255,255,255,0.12)";
+
+    function initTrendChart() {
+      trendChart = new Chart(document.getElementById("trendChart"), {
+        type: "line",
+        data: {
+          labels: ["2022", "2023", "2024", "2025", "2026"],
+          datasets: [{
+            label: "Average VLM score",
+            data: [55, 67, 78, 86, 91],
+            borderColor: "#67e8f9",
+            backgroundColor: "rgba(103,232,249,0.15)",
+            tension: 0.35,
+            fill: true,
+            pointRadius: 5,
+            pointHoverRadius: 8
+          }]
+        },
+        options: chartOptions()
+      });
+    }
+
+    function chartOptions(extra = {}) {
+      return {
+        responsive: true,
+        plugins: {
+          legend: { labels: { color: chartTextColor } },
+          tooltip: { backgroundColor: "#020617", borderColor: "rgba(255,255,255,0.2)", borderWidth: 1 }
+        },
+        scales: {
+          x: { ticks: { color: chartTextColor }, grid: { color: gridColor } },
+          y: { ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 40, suggestedMax: 100 }
+        },
+        ...extra
+      };
+    }
+
+    function updateRankingChart() {
+      const rows = filteredModels();
+      const rankBy = document.getElementById("rankBy").value;
+      const label = rankBy === "gap" ? "Skill gap, lower is better" : rankBy === "average" ? "Average score" : skills.find(s => s.key === rankBy)?.label;
+      const data = rows.map(m => rankBy === "gap" ? m.gap : m[rankBy]);
+      const labels = rows.map(m => m.name);
+
+      if (rankingChart) rankingChart.destroy();
+      rankingChart = new Chart(document.getElementById("rankingChart"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{ label, data, backgroundColor: rows.map(m => m.type === "Open-source" ? "rgba(103,232,249,0.75)" : "rgba(240,171,252,0.75)") }]
+        },
+        options: chartOptions({
+          scales: {
+            x: { ticks: { color: chartTextColor, maxRotation: 70, minRotation: 40 }, grid: { color: gridColor } },
+            y: { ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 0, suggestedMax: rankBy === "gap" ? 60 : 100 }
+          }
+        })
+      });
+
+      updateHeatmap(rows);
+    }
+
+    function updateHeatmap(rows) {
+      const container = document.getElementById("heatmap");
+      let html = `<table class="min-w-full text-sm"><thead><tr><th class="text-left p-2 text-slate-300">Model</th>`;
+      skills.forEach(s => html += `<th class="p-2 text-slate-300">${s.label}</th>`);
+      html += `<th class="p-2 text-slate-300">Avg</th></tr></thead><tbody>`;
+      rows.forEach(m => {
+        html += `<tr class="border-t border-white/10"><td class="p-2 font-semibold whitespace-nowrap">${m.name}<span class="ml-2 text-xs text-slate-400">${m.type}</span></td>`;
+        skills.forEach(s => {
+          const val = m[s.key];
+          const alpha = Math.max(0.15, val / 100);
+          html += `<td class="p-2 text-center"><div class="rounded-lg px-2 py-1" style="background: rgba(103,232,249,${alpha}); color: #020617; font-weight: 700;">${val}</div></td>`;
+        });
+        html += `<td class="p-2 text-center font-bold text-cyan-200">${m.average}</td></tr>`;
+      });
+      html += `</tbody></table>`;
+      container.innerHTML = html;
+    }
+
+    function populateDropdowns() {
+        const familyFilter = document.getElementById("familyFilter");
+        familyFilter.innerHTML = "<option>All</option>";
+
+        modelFamilies.forEach(f => {
+            const option = document.createElement("option");
+            option.textContent = f;
+            familyFilter.appendChild(option);
+        });
+
+        ["modelA", "modelB", "modelC"].forEach((id, idx) => {
+            const select = document.getElementById(id);
+            select.innerHTML = "";
+
+            models.forEach(m => {
+            const option = document.createElement("option");
+            option.value = m.name;
+            option.textContent = m.name;
+            select.appendChild(option);
+            });
+
+            // Pick actual models from data.csv instead of hardcoded demo names
+            if (models[idx]) {
+            select.value = models[idx].name;
+            }
+        });
+        }
+
+        function updateRadarChart() {
+            const selected = ["modelA", "modelB", "modelC"]
+                .map(id => {
+                const select = document.getElementById(id);
+                return models.find(m => m.name === select.value);
+                })
+                .filter(Boolean);
+
+            if (!selected.length) {
+                console.warn("No valid models selected for radar chart.");
+                return;
+            }
+
+            if (radarChart) radarChart.destroy();
+
+            radarChart = new Chart(document.getElementById("radarChart"), {
+                type: "radar",
+                data: {
+                labels: skills.map(s => s.label),
+                datasets: selected.map((m, idx) => ({
+                    label: m.name,
+                    data: skills.map(s => Number(m[s.key]) || 0),
+                    borderColor: ["#67e8f9", "#f0abfc", "#c4b5fd"][idx],
+                    backgroundColor: [
+                    "rgba(103,232,249,0.15)",
+                    "rgba(240,171,252,0.15)",
+                    "rgba(196,181,253,0.15)"
+                    ][idx],
+                    pointRadius: 4
+                }))
+                },
+                options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                    labels: {
+                        color: chartTextColor
+                    }
+                    }
+                },
+                scales: {
+                    r: {
+                    min: 0,
+                    max: 100,
+                    grid: { color: gridColor },
+                    angleLines: { color: gridColor },
+                    pointLabels: { color: chartTextColor },
+                    ticks: {
+                        color: chartTextColor,
+                        backdropColor: "transparent"
+                    }
+                    }
+                }
+                }
+            });
+            }
+
+    const weights = { generalVQA: 3, ocr: 3, chartDoc: 3, spatial: 3, mathScience: 3, knowledge: 3 };
+
+    function weightedScore(m) {
+      const total = Object.values(weights).reduce((a, b) => a + b, 0) || 1;
+      return Math.round(skills.reduce((sum, s) => sum + m[s.key] * weights[s.key], 0) / total);
+    }
+
+    function initWeightControls() {
+      const container = document.getElementById("weightControls");
+      skills.forEach(s => {
+        const row = document.createElement("div");
+        row.className = "rounded-2xl border border-white/10 bg-white/5 p-4";
+        row.innerHTML = `
+          <div class="flex justify-between mb-3">
+            <span class="font-semibold">${s.label}</span>
+            <span class="text-cyan-200 font-bold" id="weight-${s.key}">3</span>
+          </div>
+          <input type="range" min="0" max="5" value="3" class="w-full" id="slider-${s.key}" />
+        `;
+        container.appendChild(row);
+        row.querySelector("input").addEventListener("input", e => {
+          weights[s.key] = Number(e.target.value);
+          document.getElementById(`weight-${s.key}`).textContent = e.target.value;
+          updateCustomRanking();
+        });
+      });
+    }
+
+    function updateCustomRanking() {
+      const rows = models.map(m => ({ ...m, custom: weightedScore(m) })).sort((a, b) => b.custom - a.custom).slice(0, 8);
+      document.getElementById("recommendedModel").textContent = rows[0].name;
+      document.getElementById("customRanking").innerHTML = rows.map((m, idx) => `
+        <div class="flex items-center gap-3">
+          <span class="w-7 text-slate-400">#${idx + 1}</span>
+          <div class="flex-1 h-3 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full bg-cyan-300 transition-all" style="width:${m.custom}%"></div>
+          </div>
+          <span class="w-28 text-sm font-semibold truncate">${m.name}</span>
+          <span class="w-10 text-right text-cyan-200 font-bold">${m.custom}</span>
+        </div>
+      `).join("");
+    }
+
+    function initScatterChart() {
+      scatterChart = new Chart(document.getElementById("scatterChart"), {
+        type: "scatter",
+        data: {
+          datasets: [
+            {
+              label: "Open-source",
+              data: models.filter(m => m.type === "Open-source").map(m => ({ x: m.size, y: average(m), label: m.name })),
+              backgroundColor: "rgba(103,232,249,0.7)"
+            },
+            {
+              label: "Proprietary",
+              data: models.filter(m => m.type === "Proprietary").map(m => ({ x: m.size, y: average(m), label: m.name })),
+              backgroundColor: "rgba(240,171,252,0.7)"
+            }
+          ]
+        },
+        options: chartOptions({
+          plugins: {
+            legend: { labels: { color: chartTextColor } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.raw.label}: scale ${ctx.raw.x}, avg ${ctx.raw.y}`
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: "Relative model scale", color: chartTextColor }, ticks: { color: chartTextColor }, grid: { color: gridColor } },
+            y: { title: { display: true, text: "Average score", color: chartTextColor }, ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 50, suggestedMax: 100 }
+          }
+        })
+      });
+    }
+
+    function initSkillCards() {
+      const container = document.getElementById("skillCards");
+      const icons = ["👁️", "🔤", "📊", "🧭", "🧠", "📚"];
+      container.innerHTML = skills.map((s, idx) => `
+        <div class="fade-up card-hover glass rounded-3xl p-6 cursor-pointer" onclick="document.getElementById('rankBy').value='${s.key}'; updateRankingChart(); location.hash='dashboard';">
+          <div class="text-3xl mb-4">${icons[idx]}</div>
+          <h3 class="text-xl font-bold mb-2">${s.label}</h3>
+          <p class="text-slate-300 leading-relaxed">${s.description}</p>
+          <p class="mt-4 text-sm text-cyan-200 font-semibold">Click to rank models by this skill</p>
+        </div>
+      `).join("");
+    }
+
+    function addListeners() {
+      ["typeFilter", "familyFilter", "rankBy", "topN"].forEach(id => {
+        document.getElementById(id).addEventListener("input", () => {
+          document.getElementById("topNValue").textContent = document.getElementById("topN").value;
+          updateRankingChart();
+        });
+      });
+      ["modelA", "modelB", "modelC"].forEach(id => document.getElementById(id).addEventListener("change", updateRadarChart));
+    }
+
+    function initAnimations() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add("show");
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        await loadCSVData();
+
+        initSkillCards();
+        populateDropdowns();
+        initTrendChart();
+        updateRankingChart();
+        updateRadarChart();
+        initWeightControls();
+        updateCustomRanking();
+        initScatterChart();
+        addListeners();
+        initAnimations();
+    });
+
+  </script>
+</body>
+</html>

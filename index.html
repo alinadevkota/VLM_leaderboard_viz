@@ -145,10 +145,6 @@
           <div class="fade-up glass rounded-[2rem] p-5">
             <h3 class="text-2xl font-bold mb-2">Leaderboard ranking</h3>
             <p class="text-slate-400 mb-4">The ranking changes when you change the selected skill or filters.</p>
-            <div class="flex flex-wrap gap-4 mb-4 text-sm text-slate-600">
-              <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-full" style="background:#2563eb"></span>Open-source</span>
-              <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-full" style="background:#0d9488"></span>Proprietary</span>
-            </div>
             <div class="chart-tall"><canvas id="rankingChart"></canvas></div>
           </div>
 
@@ -634,12 +630,95 @@
       const data = rows.map(m => rankBy === "skill_gap" ? m.skill_gap : num(m[rankBy]));
       const labels = rows.map(m => m.name);
 
+      const rankingLegendPlugin = {
+        id: "rankingLegendPlugin",
+        afterDraw(chart) {
+          const { ctx, chartArea } = chart;
+          if (!chartArea) return;
+
+          const y = chartArea.top - 28;
+
+          ctx.save();
+          ctx.font = "600 13px sans-serif";
+          ctx.textBaseline = "middle";
+
+          const rectW = 40;   // default-like rectangular width
+          const rectH = 12;
+          const gap = 28;
+          const textGap = 8;
+
+          const openText = "Open-source";
+          const propText = "Proprietary";
+
+          const openTextW = ctx.measureText(openText).width;
+          const propTextW = ctx.measureText(propText).width;
+
+          const totalW =
+            rectW + textGap + openTextW +
+            gap +
+            rectW + textGap + propTextW;
+
+          let x = chartArea.left + (chartArea.width - totalW) / 2;
+
+          // Open-source
+          ctx.fillStyle = cyan;
+          ctx.fillRect(x, y - rectH / 2, rectW, rectH);
+
+          ctx.fillStyle = chartTextColor;
+          ctx.fillText(openText, x + rectW + textGap, y);
+
+          x += rectW + textGap + openTextW + gap;
+
+          // Proprietary
+          ctx.fillStyle = fuchsia;
+          ctx.fillRect(x, y - rectH / 2, rectW, rectH);
+
+          ctx.fillStyle = chartTextColor;
+          ctx.fillText(propText, x + rectW + textGap, y);
+
+          ctx.restore();
+        }
+      };
+
       if (rankingChart) rankingChart.destroy();
       rankingChart = new Chart(document.getElementById("rankingChart"), {
         type: "bar",
-        data: { labels, datasets: [{ label, data, backgroundColor: rows.map(m => m.type === "Open-source" ? cyan : fuchsia) }] },
-        options: chartOptions({ indexAxis: "y", scales: { x: { ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 0, suggestedMax: rankBy === "num_benchmarks" ? undefined : 100 }, y: { ticks: { color: chartTextColor, autoSkip: false }, grid: { color: gridColor } } } })
+        data: {
+          labels,
+          datasets: [{
+            label,
+            data,
+            backgroundColor: rows.map(m => m.type === "Open-source" ? cyan : fuchsia)
+          }]
+        },
+        options: chartOptions({
+          indexAxis: "y",
+          layout: {
+            padding: {
+              top: 34
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: chartTextColor },
+              grid: { color: gridColor },
+              suggestedMin: 0,
+              suggestedMax: rankBy === "num_benchmarks" ? undefined : 100
+            },
+            y: {
+              ticks: { color: chartTextColor, autoSkip: false },
+              grid: { color: gridColor }
+            }
+          }
+        }),
+        plugins: [rankingLegendPlugin]
       });
+
       updateHeatmap(rows);
     }
 

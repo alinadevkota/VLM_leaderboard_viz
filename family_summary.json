@@ -1,0 +1,1412 @@
+{
+  "SenseNova": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 3
+    },
+    "generalVQA": 86.1,
+    "ocr": 61.0,
+    "chartDoc": 95.2,
+    "spatial": 76.4,
+    "mathScience": 78.9,
+    "knowledge": 76.9,
+    "avg": 79.1,
+    "skill_gap": 34.2
+  },
+  "JT": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 1
+    },
+    "generalVQA": 89.1,
+    "ocr": 55.1,
+    "chartDoc": 94.8,
+    "spatial": 72.8,
+    "mathScience": 75.6,
+    "knowledge": 74.8,
+    "avg": 77.0,
+    "skill_gap": 39.7
+  },
+  "R": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 83.8,
+    "ocr": 55.3,
+    "chartDoc": 94.1,
+    "spatial": 68.8,
+    "mathScience": 73.1,
+    "knowledge": 66.0,
+    "avg": 73.5,
+    "skill_gap": 38.8
+  },
+  "HunYuan": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 1
+    },
+    "generalVQA": 73.7,
+    "ocr": 61.7,
+    "chartDoc": 79.3,
+    "spatial": 65.3,
+    "mathScience": 82.9,
+    "knowledge": 74.6,
+    "avg": 72.9,
+    "skill_gap": 21.2
+  },
+  "CongRong": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 2
+    },
+    "generalVQA": 82.8,
+    "ocr": 57.9,
+    "chartDoc": 86.5,
+    "spatial": 66.5,
+    "mathScience": 76.2,
+    "knowledge": 61.3,
+    "avg": 71.9,
+    "skill_gap": 31.6
+  },
+  "TeleMM": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 1
+    },
+    "generalVQA": 63.8,
+    "ocr": 52.1,
+    "chartDoc": 96.2,
+    "spatial": 67.9,
+    "mathScience": 75.5,
+    "knowledge": 72.0,
+    "avg": 71.2,
+    "skill_gap": 44.1
+  },
+  "Ovis1.6": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 70.9,
+    "ocr": 67.0,
+    "chartDoc": 82.8,
+    "spatial": 64.8,
+    "mathScience": 77.5,
+    "knowledge": 61.7,
+    "avg": 70.8,
+    "skill_gap": 21.1
+  },
+  "Ola": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 86.5,
+    "ocr": 51.9,
+    "chartDoc": 93.8,
+    "spatial": 61.4,
+    "mathScience": 67.3,
+    "knowledge": 63.7,
+    "avg": 70.8,
+    "skill_gap": 41.9
+  },
+  "MUG": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 1
+    },
+    "generalVQA": 71.8,
+    "ocr": 69.8,
+    "chartDoc": 81.4,
+    "spatial": 63.1,
+    "mathScience": 79.8,
+    "knowledge": 52.8,
+    "avg": 69.8,
+    "skill_gap": 28.6
+  },
+  "Step": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 3
+    },
+    "generalVQA": 67.1,
+    "ocr": 58.5,
+    "chartDoc": 86.3,
+    "spatial": 64.8,
+    "mathScience": 76.2,
+    "knowledge": 65.3,
+    "avg": 69.7,
+    "skill_gap": 30.7
+  },
+  "Kimi": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 3,
+      "proprietary": 0
+    },
+    "generalVQA": 75.5,
+    "ocr": 58.9,
+    "chartDoc": 86.5,
+    "spatial": 64.9,
+    "mathScience": 69.3,
+    "knowledge": 61.7,
+    "avg": 69.5,
+    "skill_gap": 30.9
+  },
+  "BlueLM": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 3
+    },
+    "generalVQA": 80.0,
+    "ocr": 55.2,
+    "chartDoc": 86.9,
+    "spatial": 62.1,
+    "mathScience": 73.6,
+    "knowledge": 58.4,
+    "avg": 69.3,
+    "skill_gap": 34.1
+  },
+  "abab7": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 1
+    },
+    "generalVQA": 71.8,
+    "ocr": 57.6,
+    "chartDoc": 78.9,
+    "spatial": 63.1,
+    "mathScience": 78.0,
+    "knowledge": 65.5,
+    "avg": 69.2,
+    "skill_gap": 21.3
+  },
+  "BailingMM": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 2
+    },
+    "generalVQA": 73.3,
+    "ocr": 60.6,
+    "chartDoc": 79.8,
+    "spatial": 63.6,
+    "mathScience": 77.1,
+    "knowledge": 59.8,
+    "avg": 69.1,
+    "skill_gap": 21.9
+  },
+  "grok": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 1
+    },
+    "generalVQA": 72.5,
+    "ocr": 60.0,
+    "chartDoc": 73.9,
+    "spatial": 62.8,
+    "mathScience": 78.9,
+    "knowledge": 63.7,
+    "avg": 68.6,
+    "skill_gap": 18.9
+  },
+  "NVLM": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 69.8,
+    "ocr": 56.0,
+    "chartDoc": 79.6,
+    "spatial": 61.3,
+    "mathScience": 76.9,
+    "knowledge": 64.5,
+    "avg": 68.0,
+    "skill_gap": 23.6
+  },
+  "Ovis2": {
+    "num_models": 6,
+    "type_mix": {
+      "open_source": 6,
+      "proprietary": 0
+    },
+    "generalVQA": 71.0,
+    "ocr": 61.4,
+    "chartDoc": 79.7,
+    "spatial": 63.5,
+    "mathScience": 75.2,
+    "knowledge": 55.7,
+    "avg": 67.8,
+    "skill_gap": 24.4
+  },
+  "Gemini": {
+    "num_models": 8,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 8
+    },
+    "generalVQA": 71.6,
+    "ocr": 48.8,
+    "chartDoc": 85.7,
+    "spatial": 64.0,
+    "mathScience": 71.5,
+    "knowledge": 62.9,
+    "avg": 67.4,
+    "skill_gap": 37.4
+  },
+  "Ovis": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 77.6,
+    "ocr": 53.1,
+    "chartDoc": 95.8,
+    "spatial": 61.3,
+    "mathScience": 65.1,
+    "knowledge": 51.0,
+    "avg": 67.3,
+    "skill_gap": 44.8
+  },
+  "SAIL": {
+    "num_models": 4,
+    "type_mix": {
+      "open_source": 4,
+      "proprietary": 0
+    },
+    "generalVQA": 79.2,
+    "ocr": 51.0,
+    "chartDoc": 88.5,
+    "spatial": 58.6,
+    "mathScience": 68.4,
+    "knowledge": 53.5,
+    "avg": 66.5,
+    "skill_gap": 39.3
+  },
+  "GLM": {
+    "num_models": 4,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 3
+    },
+    "generalVQA": 69.1,
+    "ocr": 55.4,
+    "chartDoc": 77.0,
+    "spatial": 61.1,
+    "mathScience": 74.4,
+    "knowledge": 60.8,
+    "avg": 66.3,
+    "skill_gap": 23.2
+  },
+  "valley2": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 81.7,
+    "ocr": 49.7,
+    "chartDoc": 91.5,
+    "spatial": 59.8,
+    "mathScience": 64.1,
+    "knowledge": 50.8,
+    "avg": 66.2,
+    "skill_gap": 41.9
+  },
+  "RBDash": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 70.5,
+    "ocr": 50.0,
+    "chartDoc": 77.8,
+    "spatial": 58.7,
+    "mathScience": 76.4,
+    "knowledge": 56.6,
+    "avg": 65.0,
+    "skill_gap": 27.8
+  },
+  "Valley": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 80.8,
+    "ocr": 51.4,
+    "chartDoc": 91.3,
+    "spatial": 57.8,
+    "mathScience": 63.9,
+    "knowledge": 45.0,
+    "avg": 65.0,
+    "skill_gap": 46.3
+  },
+  "VARCO": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 3,
+      "proprietary": 0
+    },
+    "generalVQA": 75.4,
+    "ocr": 53.7,
+    "chartDoc": 85.0,
+    "spatial": 58.5,
+    "mathScience": 67.3,
+    "knowledge": 49.7,
+    "avg": 64.9,
+    "skill_gap": 35.3
+  },
+  "Ristretto": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 81.0,
+    "ocr": 48.1,
+    "chartDoc": 91.2,
+    "spatial": 55.8,
+    "mathScience": 63.4,
+    "knowledge": 49.7,
+    "avg": 64.9,
+    "skill_gap": 43.1
+  },
+  "InternVL": {
+    "num_models": 33,
+    "type_mix": {
+      "open_source": 33,
+      "proprietary": 0
+    },
+    "generalVQA": 71.7,
+    "ocr": 54.8,
+    "chartDoc": 79.2,
+    "spatial": 57.2,
+    "mathScience": 71.7,
+    "knowledge": 54.1,
+    "avg": 64.8,
+    "skill_gap": 27.5
+  },
+  "MMAlaya2": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 69.9,
+    "ocr": 59.3,
+    "chartDoc": 77.0,
+    "spatial": 57.6,
+    "mathScience": 70.7,
+    "knowledge": 52.6,
+    "avg": 64.5,
+    "skill_gap": 24.4
+  },
+  "Ovis1.5": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 68.2,
+    "ocr": 51.8,
+    "chartDoc": 79.1,
+    "spatial": 58.4,
+    "mathScience": 74.7,
+    "knowledge": 51.3,
+    "avg": 63.9,
+    "skill_gap": 27.8
+  },
+  "QTuneVL1.5": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 77.3,
+    "ocr": 51.8,
+    "chartDoc": 87.4,
+    "spatial": 57.5,
+    "mathScience": 59.4,
+    "knowledge": 49.2,
+    "avg": 63.8,
+    "skill_gap": 38.2
+  },
+  "bailingMM": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 1
+    },
+    "generalVQA": 62.1,
+    "ocr": 44.9,
+    "chartDoc": 98.8,
+    "spatial": 55.4,
+    "mathScience": 64.7,
+    "knowledge": 55.3,
+    "avg": 63.5,
+    "skill_gap": 53.9
+  },
+  "Qwen": {
+    "num_models": 18,
+    "type_mix": {
+      "open_source": 14,
+      "proprietary": 4
+    },
+    "generalVQA": 69.3,
+    "ocr": 53.5,
+    "chartDoc": 75.5,
+    "spatial": 57.0,
+    "mathScience": 70.1,
+    "knowledge": 53.7,
+    "avg": 63.2,
+    "skill_gap": 26.7
+  },
+  "OmChat": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 74.9,
+    "ocr": 50.1,
+    "chartDoc": 73.4,
+    "spatial": 60.0,
+    "mathScience": 69.7,
+    "knowledge": 50.5,
+    "avg": 63.1,
+    "skill_gap": 24.8
+  },
+  "Aria": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 68.9,
+    "ocr": 48.1,
+    "chartDoc": 75.2,
+    "spatial": 56.5,
+    "mathScience": 75.5,
+    "knowledge": 53.6,
+    "avg": 63.0,
+    "skill_gap": 27.4
+  },
+  "Pixtral": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 65.5,
+    "ocr": 56.8,
+    "chartDoc": 71.9,
+    "spatial": 57.9,
+    "mathScience": 70.1,
+    "knowledge": 49.8,
+    "avg": 62.0,
+    "skill_gap": 22.1
+  },
+  "MiMo": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 66.8,
+    "ocr": 51.8,
+    "chartDoc": 80.8,
+    "spatial": 64.9,
+    "mathScience": 57.7,
+    "knowledge": 42.2,
+    "avg": 60.7,
+    "skill_gap": 38.6
+  },
+  "GPT": {
+    "num_models": 22,
+    "type_mix": {
+      "open_source": 5,
+      "proprietary": 17
+    },
+    "generalVQA": 66.9,
+    "ocr": 44.5,
+    "chartDoc": 71.4,
+    "spatial": 56.0,
+    "mathScience": 66.3,
+    "knowledge": 56.3,
+    "avg": 60.2,
+    "skill_gap": 32.1
+  },
+  "Phi": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 3,
+      "proprietary": 0
+    },
+    "generalVQA": 66.3,
+    "ocr": 51.5,
+    "chartDoc": 75.4,
+    "spatial": 52.8,
+    "mathScience": 70.5,
+    "knowledge": 43.4,
+    "avg": 60.0,
+    "skill_gap": 32.2
+  },
+  "QTuneVL1": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 71.9,
+    "ocr": 49.8,
+    "chartDoc": 82.7,
+    "spatial": 51.5,
+    "mathScience": 53.4,
+    "knowledge": 50.5,
+    "avg": 60.0,
+    "skill_gap": 32.9
+  },
+  "Gemma3": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 3,
+      "proprietary": 0
+    },
+    "generalVQA": 68.2,
+    "ocr": 47.9,
+    "chartDoc": 64.2,
+    "spatial": 55.1,
+    "mathScience": 70.3,
+    "knowledge": 52.7,
+    "avg": 59.7,
+    "skill_gap": 23.2
+  },
+  "Long": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 77.3,
+    "ocr": 37.2,
+    "chartDoc": 91.3,
+    "spatial": 44.1,
+    "mathScience": 61.8,
+    "knowledge": 43.0,
+    "avg": 59.1,
+    "skill_gap": 54.1
+  },
+  "WeMM": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 67.2,
+    "ocr": 41.3,
+    "chartDoc": 72.7,
+    "spatial": 56.9,
+    "mathScience": 70.8,
+    "knowledge": 44.6,
+    "avg": 58.9,
+    "skill_gap": 31.4
+  },
+  "Yi": {
+    "num_models": 5,
+    "type_mix": {
+      "open_source": 3,
+      "proprietary": 2
+    },
+    "generalVQA": 68.1,
+    "ocr": 49.2,
+    "chartDoc": 63.2,
+    "spatial": 53.8,
+    "mathScience": 67.8,
+    "knowledge": 49.5,
+    "avg": 58.6,
+    "skill_gap": 24.2
+  },
+  "Claude": {
+    "num_models": 6,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 6
+    },
+    "generalVQA": 63.7,
+    "ocr": 44.6,
+    "chartDoc": 75.0,
+    "spatial": 52.7,
+    "mathScience": 61.6,
+    "knowledge": 54.2,
+    "avg": 58.6,
+    "skill_gap": 32.0
+  },
+  "Cambrian": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 3,
+      "proprietary": 0
+    },
+    "generalVQA": 66.7,
+    "ocr": 45.3,
+    "chartDoc": 73.7,
+    "spatial": 53.4,
+    "mathScience": 66.7,
+    "knowledge": 44.8,
+    "avg": 58.4,
+    "skill_gap": 32.3
+  },
+  "MiniCPM": {
+    "num_models": 5,
+    "type_mix": {
+      "open_source": 5,
+      "proprietary": 0
+    },
+    "generalVQA": 67.5,
+    "ocr": 52.1,
+    "chartDoc": 67.0,
+    "spatial": 51.1,
+    "mathScience": 66.3,
+    "knowledge": 45.5,
+    "avg": 58.2,
+    "skill_gap": 26.8
+  },
+  "VITA": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 69.6,
+    "ocr": 41.9,
+    "chartDoc": 81.0,
+    "spatial": 50.0,
+    "mathScience": 61.7,
+    "knowledge": 43.9,
+    "avg": 58.0,
+    "skill_gap": 41.1
+  },
+  "Aquila": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 67.0,
+    "ocr": 55.5,
+    "chartDoc": 58.1,
+    "spatial": 52.0,
+    "mathScience": 70.8,
+    "knowledge": 44.1,
+    "avg": 57.9,
+    "skill_gap": 26.7
+  },
+  "Flash": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 75.3,
+    "ocr": 44.3,
+    "chartDoc": 83.0,
+    "spatial": 51.2,
+    "mathScience": 56.3,
+    "knowledge": 36.2,
+    "avg": 57.7,
+    "skill_gap": 46.8
+  },
+  "DeepSeek": {
+    "num_models": 5,
+    "type_mix": {
+      "open_source": 5,
+      "proprietary": 0
+    },
+    "generalVQA": 69.3,
+    "ocr": 46.7,
+    "chartDoc": 73.3,
+    "spatial": 52.1,
+    "mathScience": 57.1,
+    "knowledge": 45.3,
+    "avg": 57.3,
+    "skill_gap": 37.0
+  },
+  "360VL": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 71.1,
+    "ocr": 35.3,
+    "chartDoc": 66.9,
+    "spatial": 46.5,
+    "mathScience": 65.8,
+    "knowledge": 50.9,
+    "avg": 56.1,
+    "skill_gap": 35.8
+  },
+  "Eagle": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 3,
+      "proprietary": 0
+    },
+    "generalVQA": 66.1,
+    "ocr": 46.0,
+    "chartDoc": 69.7,
+    "spatial": 50.1,
+    "mathScience": 64.4,
+    "knowledge": 39.3,
+    "avg": 55.9,
+    "skill_gap": 31.9
+  },
+  "granite": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 3,
+      "proprietary": 0
+    },
+    "generalVQA": 69.0,
+    "ocr": 43.7,
+    "chartDoc": 75.0,
+    "spatial": 49.8,
+    "mathScience": 64.8,
+    "knowledge": 32.9,
+    "avg": 55.9,
+    "skill_gap": 43.0
+  },
+  "XinYuan": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 72.6,
+    "ocr": 41.8,
+    "chartDoc": 64.8,
+    "spatial": 50.0,
+    "mathScience": 67.2,
+    "knowledge": 38.8,
+    "avg": 55.9,
+    "skill_gap": 33.8
+  },
+  "RekaFlash": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 1
+    },
+    "generalVQA": 62.0,
+    "ocr": 41.6,
+    "chartDoc": 67.3,
+    "spatial": 47.6,
+    "mathScience": 67.0,
+    "knowledge": 49.3,
+    "avg": 55.8,
+    "skill_gap": 25.7
+  },
+  "Llama": {
+    "num_models": 9,
+    "type_mix": {
+      "open_source": 9,
+      "proprietary": 0
+    },
+    "generalVQA": 65.6,
+    "ocr": 47.2,
+    "chartDoc": 61.4,
+    "spatial": 49.3,
+    "mathScience": 64.5,
+    "knowledge": 42.8,
+    "avg": 55.2,
+    "skill_gap": 26.2
+  },
+  "MiniMonkey": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 69.0,
+    "ocr": 42.3,
+    "chartDoc": 67.1,
+    "spatial": 44.5,
+    "mathScience": 66.3,
+    "knowledge": 41.9,
+    "avg": 55.2,
+    "skill_gap": 27.1
+  },
+  "Falcon2": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 64.8,
+    "ocr": 51.1,
+    "chartDoc": 65.3,
+    "spatial": 46.3,
+    "mathScience": 64.0,
+    "knowledge": 37.7,
+    "avg": 54.9,
+    "skill_gap": 27.6
+  },
+  "VILA1.5": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 3,
+      "proprietary": 0
+    },
+    "generalVQA": 65.0,
+    "ocr": 44.4,
+    "chartDoc": 62.3,
+    "spatial": 48.2,
+    "mathScience": 63.5,
+    "knowledge": 42.7,
+    "avg": 54.4,
+    "skill_gap": 25.1
+  },
+  "Molmo": {
+    "num_models": 4,
+    "type_mix": {
+      "open_source": 4,
+      "proprietary": 0
+    },
+    "generalVQA": 63.8,
+    "ocr": 41.7,
+    "chartDoc": 69.4,
+    "spatial": 54.2,
+    "mathScience": 56.0,
+    "knowledge": 41.1,
+    "avg": 54.4,
+    "skill_gap": 36.1
+  },
+  "XGen": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 66.1,
+    "ocr": 47.0,
+    "chartDoc": 66.1,
+    "spatial": 45.7,
+    "mathScience": 63.6,
+    "knowledge": 38.1,
+    "avg": 54.4,
+    "skill_gap": 29.0
+  },
+  "RekaEdge": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 1
+    },
+    "generalVQA": 61.1,
+    "ocr": 45.8,
+    "chartDoc": 67.5,
+    "spatial": 45.5,
+    "mathScience": 60.7,
+    "knowledge": 43.8,
+    "avg": 54.1,
+    "skill_gap": 23.7
+  },
+  "InternLM": {
+    "num_models": 5,
+    "type_mix": {
+      "open_source": 5,
+      "proprietary": 0
+    },
+    "generalVQA": 65.8,
+    "ocr": 43.3,
+    "chartDoc": 61.6,
+    "spatial": 45.4,
+    "mathScience": 66.5,
+    "knowledge": 39.3,
+    "avg": 53.7,
+    "skill_gap": 33.1
+  },
+  "LLaVA": {
+    "num_models": 23,
+    "type_mix": {
+      "open_source": 23,
+      "proprietary": 0
+    },
+    "generalVQA": 64.7,
+    "ocr": 44.7,
+    "chartDoc": 59.6,
+    "spatial": 45.8,
+    "mathScience": 61.0,
+    "knowledge": 41.3,
+    "avg": 52.9,
+    "skill_gap": 28.9
+  },
+  "CogVLM": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 64.3,
+    "ocr": 47.7,
+    "chartDoc": 59.2,
+    "spatial": 49.2,
+    "mathScience": 52.5,
+    "knowledge": 43.4,
+    "avg": 52.7,
+    "skill_gap": 22.9
+  },
+  "TransCore": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 66.2,
+    "ocr": 47.5,
+    "chartDoc": 50.4,
+    "spatial": 45.0,
+    "mathScience": 58.9,
+    "knowledge": 44.4,
+    "avg": 52.1,
+    "skill_gap": 21.8
+  },
+  "Monkey": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 62.6,
+    "ocr": 49.3,
+    "chartDoc": 59.9,
+    "spatial": 42.4,
+    "mathScience": 58.5,
+    "knowledge": 37.0,
+    "avg": 51.6,
+    "skill_gap": 25.9
+  },
+  "OmniLMM": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 63.3,
+    "ocr": 48.3,
+    "chartDoc": 48.1,
+    "spatial": 46.8,
+    "mathScience": 59.9,
+    "knowledge": 43.0,
+    "avg": 51.6,
+    "skill_gap": 20.3
+  },
+  "H2OVL": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 61.3,
+    "ocr": 49.6,
+    "chartDoc": 55.6,
+    "spatial": 44.0,
+    "mathScience": 58.6,
+    "knowledge": 31.4,
+    "avg": 50.1,
+    "skill_gap": 31.8
+  },
+  "HawkVL": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 69.0,
+    "ocr": 35.2,
+    "chartDoc": 73.9,
+    "spatial": 41.8,
+    "mathScience": 47.9,
+    "knowledge": 32.3,
+    "avg": 50.0,
+    "skill_gap": 41.6
+  },
+  "XVERSE": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 69.3,
+    "ocr": 34.7,
+    "chartDoc": 48.9,
+    "spatial": 41.1,
+    "mathScience": 65.1,
+    "knowledge": 37.0,
+    "avg": 49.4,
+    "skill_gap": 34.6
+  },
+  "Vintern": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 63.2,
+    "ocr": 36.4,
+    "chartDoc": 68.0,
+    "spatial": 42.9,
+    "mathScience": 52.1,
+    "knowledge": 33.3,
+    "avg": 49.3,
+    "skill_gap": 34.7
+  },
+  "Slime": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 3,
+      "proprietary": 0
+    },
+    "generalVQA": 61.6,
+    "ocr": 41.4,
+    "chartDoc": 49.8,
+    "spatial": 43.7,
+    "mathScience": 61.4,
+    "knowledge": 35.2,
+    "avg": 48.9,
+    "skill_gap": 26.9
+  },
+  "Parrot": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 66.5,
+    "ocr": 32.9,
+    "chartDoc": 55.0,
+    "spatial": 43.2,
+    "mathScience": 57.9,
+    "knowledge": 35.3,
+    "avg": 48.5,
+    "skill_gap": 33.6
+  },
+  "moonshot": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 1
+    },
+    "generalVQA": 67.5,
+    "ocr": 34.9,
+    "chartDoc": 52.4,
+    "spatial": 48.9,
+    "mathScience": 43.2,
+    "knowledge": 43.4,
+    "avg": 48.4,
+    "skill_gap": 32.6
+  },
+  "Janus": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 60.3,
+    "ocr": 41.0,
+    "chartDoc": 48.0,
+    "spatial": 40.2,
+    "mathScience": 59.3,
+    "knowledge": 37.2,
+    "avg": 47.7,
+    "skill_gap": 25.1
+  },
+  "PaliGemma": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 64.6,
+    "ocr": 45.5,
+    "chartDoc": 50.7,
+    "spatial": 41.5,
+    "mathScience": 59.5,
+    "knowledge": 23.6,
+    "avg": 47.6,
+    "skill_gap": 41.0
+  },
+  "Emu": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 61.4,
+    "ocr": 39.4,
+    "chartDoc": 48.4,
+    "spatial": 43.4,
+    "mathScience": 58.6,
+    "knowledge": 28.4,
+    "avg": 46.6,
+    "skill_gap": 35.2
+  },
+  "Idefics": {
+    "num_models": 5,
+    "type_mix": {
+      "open_source": 5,
+      "proprietary": 0
+    },
+    "generalVQA": 59.9,
+    "ocr": 33.5,
+    "chartDoc": 57.4,
+    "spatial": 43.2,
+    "mathScience": 50.5,
+    "knowledge": 33.4,
+    "avg": 46.3,
+    "skill_gap": 33.4
+  },
+  "abab6.5s": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 0,
+      "proprietary": 1
+    },
+    "generalVQA": 52.5,
+    "ocr": 42.6,
+    "chartDoc": 55.5,
+    "spatial": 34.5,
+    "mathScience": 51.3,
+    "knowledge": 40.9,
+    "avg": 46.2,
+    "skill_gap": 21.0
+  },
+  "mPLUG": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 60.9,
+    "ocr": 43.1,
+    "chartDoc": 41.6,
+    "spatial": 41.5,
+    "mathScience": 52.8,
+    "knowledge": 34.5,
+    "avg": 45.7,
+    "skill_gap": 26.4
+  },
+  "AKI": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 56.9,
+    "ocr": 37.5,
+    "chartDoc": 40.2,
+    "spatial": 41.3,
+    "mathScience": 58.0,
+    "knowledge": 37.3,
+    "avg": 45.2,
+    "skill_gap": 20.7
+  },
+  "SmolVLM2": {
+    "num_models": 3,
+    "type_mix": {
+      "open_source": 3,
+      "proprietary": 0
+    },
+    "generalVQA": 48.2,
+    "ocr": 33.0,
+    "chartDoc": 55.1,
+    "spatial": 38.3,
+    "mathScience": 52.5,
+    "knowledge": 29.2,
+    "avg": 42.7,
+    "skill_gap": 26.3
+  },
+  "SmolVLM": {
+    "num_models": 5,
+    "type_mix": {
+      "open_source": 5,
+      "proprietary": 0
+    },
+    "generalVQA": 54.2,
+    "ocr": 30.2,
+    "chartDoc": 51.3,
+    "spatial": 37.5,
+    "mathScience": 54.5,
+    "knowledge": 28.0,
+    "avg": 42.6,
+    "skill_gap": 29.5
+  },
+  "ShareCaptioner": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 60.6,
+    "ocr": 33.8,
+    "chartDoc": 46.4,
+    "spatial": 41.9,
+    "mathScience": 40.2,
+    "knowledge": 32.8,
+    "avg": 42.6,
+    "skill_gap": 27.8
+  },
+  "Moondream2": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 48.2,
+    "ocr": 28.2,
+    "chartDoc": 62.0,
+    "spatial": 44.3,
+    "mathScience": 36.6,
+    "knowledge": 29.8,
+    "avg": 41.5,
+    "skill_gap": 33.8
+  },
+  "Mantis": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 49.1,
+    "ocr": 37.2,
+    "chartDoc": 45.2,
+    "spatial": 37.0,
+    "mathScience": 52.6,
+    "knowledge": 26.8,
+    "avg": 41.3,
+    "skill_gap": 25.8
+  },
+  "MMAlaya": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 62.1,
+    "ocr": 28.8,
+    "chartDoc": 29.2,
+    "spatial": 35.8,
+    "mathScience": 51.8,
+    "knowledge": 29.2,
+    "avg": 39.5,
+    "skill_gap": 33.3
+  },
+  "Moondream1": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 52.0,
+    "ocr": 36.0,
+    "chartDoc": 35.8,
+    "spatial": 36.9,
+    "mathScience": 45.2,
+    "knowledge": 27.2,
+    "avg": 38.9,
+    "skill_gap": 24.8
+  },
+  "BLIP": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 44.0,
+    "ocr": 33.7,
+    "chartDoc": 25.9,
+    "spatial": 31.9,
+    "mathScience": 40.6,
+    "knowledge": 30.1,
+    "avg": 34.4,
+    "skill_gap": 18.1
+  },
+  "VisualGLM": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 43.3,
+    "ocr": 11.6,
+    "chartDoc": 36.3,
+    "spatial": 28.9,
+    "mathScience": 47.8,
+    "knowledge": 22.0,
+    "avg": 31.6,
+    "skill_gap": 36.2
+  },
+  "Chameleon": {
+    "num_models": 2,
+    "type_mix": {
+      "open_source": 2,
+      "proprietary": 0
+    },
+    "generalVQA": 29.9,
+    "ocr": 10.1,
+    "chartDoc": 31.2,
+    "spatial": 23.8,
+    "mathScience": 50.5,
+    "knowledge": 19.3,
+    "avg": 27.5,
+    "skill_gap": 40.5
+  },
+  "OpenFlamingo v2": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 19.1,
+    "ocr": 19.7,
+    "chartDoc": 28.4,
+    "spatial": 28.6,
+    "mathScience": 32.2,
+    "knowledge": 22.8,
+    "avg": 25.1,
+    "skill_gap": 13.1
+  },
+  "Kosmos": {
+    "num_models": 1,
+    "type_mix": {
+      "open_source": 1,
+      "proprietary": 0
+    },
+    "generalVQA": 15.2,
+    "ocr": 16.1,
+    "chartDoc": 18.7,
+    "spatial": 23.9,
+    "mathScience": 23.8,
+    "knowledge": 24.0,
+    "avg": 20.3,
+    "skill_gap": 8.8
+  }
+}

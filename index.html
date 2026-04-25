@@ -4,36 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Seeing the VLM Leaderboard at Scale</title>
+  <link rel="icon" href="data:,">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     html { scroll-behavior: smooth; }
-    body { background: #020617; color: #f8fafc; }
-    .glass { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); backdrop-filter: blur(18px); }
-    .glow { box-shadow: 0 0 50px rgba(34,211,238,0.15); }
+    body { background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 48%, #e8f1f8 100%); color: #0f172a; }
+    .glass { background: rgba(255,255,255,0.78); border: 1px solid rgba(15,23,42,0.10); backdrop-filter: blur(18px); }
+    .glow { box-shadow: 0 24px 70px rgba(14,165,233,0.16); }
     .fade-up { opacity: 0; transform: translateY(26px); transition: all 0.75s ease; }
     .fade-up.show { opacity: 1; transform: translateY(0); }
     .card-hover { transition: transform 0.25s ease, background 0.25s ease, border 0.25s ease; }
     .card-hover:hover { transform: translateY(-7px); background: rgba(255,255,255,0.12); border-color: rgba(103,232,249,0.55); }
-    input[type="range"] { accent-color: #67e8f9; }
+    input[type="range"] { accent-color: #0284c7; }
+    .chart-wrap { position: relative; min-height: 360px; }
+    .chart-tall { position: relative; min-height: 500px; }
+    .chart-coverage { position: relative; min-height: 760px; }
+    .chart-pie { position: relative; min-height: 360px; }
+    .mini-pill { border: 1px solid rgba(15,23,42,0.10); background: rgba(248,250,252,0.86); }
+    .card-hover:hover { background: rgba(255,255,255,0.94); border-color: rgba(2,132,199,0.35); }
+    .text-slate-400, .text-slate-300 { color: #475569 !important; }
+    .text-slate-200, .text-white { color: #0f172a !important; }
+    .text-cyan-100, .text-cyan-200 { color: #0369a1 !important; }
+    .text-fuchsia-100, .text-fuchsia-200 { color: #a21caf !important; }
+    .bg-slate-900 { background-color: #ffffff !important; }
+    .border-white\/15, .border-white\/10 { border-color: rgba(15,23,42,0.12) !important; }
+    .bg-white\/5, .bg-white\/10 { background-color: rgba(255,255,255,0.72) !important; }
+    select { color: #0f172a !important; }
   </style>
 </head>
 <body class="min-h-screen overflow-x-hidden">
   <div class="fixed inset-0 pointer-events-none">
-    <div class="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl"></div>
-    <div class="absolute top-1/3 -right-20 h-96 w-96 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
-    <div class="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-violet-500/20 blur-3xl"></div>
+    <div class="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-blue-200/35 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-20 h-96 w-96 rounded-full bg-cyan-200/30 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-slate-300/25 blur-3xl"></div>
   </div>
 
   <header class="relative max-w-7xl mx-auto px-6 py-8 flex justify-between items-center">
     <div class="flex items-center gap-3">
       <div class="h-10 w-10 rounded-2xl glass flex items-center justify-center">✦</div>
-      <span class="font-semibold tracking-wide">VLM Big Data Visualization</span>
+      <span class="font-semibold tracking-wide">VLM Leaderboard Visualization</span>
     </div>
     <nav class="hidden md:flex gap-5 text-sm text-slate-300">
       <a href="#story" class="hover:text-cyan-200">Story</a>
       <a href="#dashboard" class="hover:text-cyan-200">Dashboard</a>
-      <a href="#chooser" class="hover:text-cyan-200">Model Chooser</a>
+      <a href="#families" class="hover:text-cyan-200">Families</a>
+      <a href="#timeline" class="hover:text-cyan-200">Timeline</a>
+      <a href="#drilldown" class="hover:text-cyan-200">Drill-down</a>
       <a href="#dataset" class="hover:text-cyan-200">Dataset</a>
     </nav>
   </header>
@@ -43,37 +60,38 @@
       <div class="fade-up">
         <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-100 mb-6">
           <span class="h-2 w-2 rounded-full bg-cyan-300 animate-pulse"></span>
-          Interactive data story for a Big Data Engineering course
+          From Raw VLM Leaderboards to Interactive Insights
         </div>
         <h1 class="text-5xl md:text-7xl font-black leading-tight tracking-tight">
           Seeing the VLM Leaderboard
-          <span class="block bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-violet-300 bg-clip-text text-transparent">
+          <span class="block bg-gradient-to-r from-blue-700 via-cyan-700 to-slate-700 bg-clip-text text-transparent">
             at Scale
           </span>
         </h1>
         <p class="mt-6 text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed">
-          Vision-language model leaderboards are becoming too large to understand from tables alone. This interactive site shows patterns across many models, model families, and visual reasoning skills.
+          Vision-language model leaderboards are too large to understand from raw tables alone. This interactive dashboard reveals patterns across models, families, release time, benchmark coverage, and visual reasoning skills.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="#dashboard" class="rounded-full bg-cyan-300 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-200 transition glow">Explore Dashboard</a>
-          <a href="#chooser" class="rounded-full border border-white/15 bg-white/5 px-6 py-3 font-semibold text-white hover:bg-white/10 transition">Try Model Chooser</a>
+          <a href="#drilldown" class="rounded-full border border-white/15 bg-white/5 px-6 py-3 font-semibold text-white hover:bg-white/10 transition">Inspect One Model</a>
         </div>
       </div>
 
       <div class="fade-up glass rounded-[2rem] p-5 glow">
-        <p class="text-sm text-cyan-100 mb-3">Hover chart points to inspect the trend</p>
-        <canvas id="trendChart" height="270"></canvas>
-        <p class="text-center text-sm text-slate-400 mt-3">Illustrative trend: average VLM performance is rising, but task gaps remain.</p>
+        <p class="text-sm text-cyan-100 mb-3">Release trend from your generated timeline data</p>
+        <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+        <p class="text-center text-sm text-slate-400 mt-3">Each point summarizes average VLM performance for models released in that year.</p>
       </div>
     </section>
 
-    <section id="story" class="max-w-7xl mx-auto px-6 py-20 fade-up">
-      <h2 class="text-3xl md:text-5xl font-black mb-6">The story</h2>
+    <section id="story" class="max-w-7xl mx-auto px-6 py-16 fade-up">
+      <h2 class="text-3xl md:text-5xl font-black mb-6">Beyond the Leaderboard</h2>
       <p class="text-2xl md:text-4xl leading-snug text-slate-200 max-w-5xl">
-        As VLM benchmarks grow, the important question changes from <span class="text-cyan-200">“Who is ranked first?”</span> to <span class="text-fuchsia-200">“Which model is best for which visual task?”</span>
+        As VLM benchmarks grow, the important question changes from <span class="text-cyan-200">“Who is ranked first?”</span> to <span class="text-fuchsia-200">“Which model is best for which visual task, and why?”</span>
       </p>
     </section>
 
+    <section class="max-w-7xl mx-auto px-6 pb-12 grid md:grid-cols-4 gap-5 fade-up" id="summaryCards"></section>
     <section class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-5" id="skillCards"></section>
 
     <section id="dashboard" class="max-w-7xl mx-auto px-6 py-24">
@@ -103,22 +121,23 @@
 
           <label class="block text-sm text-slate-300 mb-2">Rank by</label>
           <select id="rankBy" class="w-full mb-5 rounded-xl bg-slate-900 border border-white/15 p-3 text-white">
-            <option value="average">Average score</option>
+            <option value="avg">Average score</option>
             <option value="generalVQA">General VQA</option>
             <option value="ocr">OCR</option>
             <option value="chartDoc">Charts & Docs</option>
             <option value="spatial">Spatial</option>
             <option value="mathScience">Math & Science</option>
             <option value="knowledge">Knowledge</option>
-            <option value="gap">Most balanced</option>
+            <option value="skill_gap">Most balanced</option>
+            <option value="num_benchmarks">Benchmark coverage</option>
           </select>
 
           <label class="block text-sm text-slate-300 mb-2">How many models to show?</label>
-          <input id="topN" type="range" min="10" max="84" value="30" class="w-full" />
+          <input id="topN" type="range" min="10" max="100" value="30" class="w-full" />
           <p class="text-cyan-200 font-semibold mt-2"><span id="topNValue">30</span> models shown</p>
 
           <div class="mt-6 rounded-2xl bg-cyan-300/10 border border-cyan-300/20 p-4 text-sm text-cyan-100">
-            This dashboard uses a large simulated leaderboard. Replace the demo rows with cleaned OpenCompass/VLMEvalKit data for final submission.
+            The charts read from <code>data.csv</code>, <code>timeline.csv</code>, <code>family_summary.json</code>, and <code>details.json</code> generated from the OpenVLM source.
           </div>
         </aside>
 
@@ -126,46 +145,87 @@
           <div class="fade-up glass rounded-[2rem] p-5">
             <h3 class="text-2xl font-bold mb-2">Leaderboard ranking</h3>
             <p class="text-slate-400 mb-4">The ranking changes when you change the selected skill or filters.</p>
-            <canvas id="rankingChart" height="150"></canvas>
+            <div class="flex flex-wrap gap-4 mb-4 text-sm text-slate-600">
+              <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-full" style="background:#2563eb"></span>Open-source</span>
+              <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-full" style="background:#0d9488"></span>Proprietary</span>
+            </div>
+            <div class="chart-tall"><canvas id="rankingChart"></canvas></div>
           </div>
 
           <div class="fade-up glass rounded-[2rem] p-5">
             <h3 class="text-2xl font-bold mb-2">Skill heatmap</h3>
-            <p class="text-slate-400 mb-4">Rows are models. Columns are visual skills. Brighter cells mean higher scores.</p>
+            <p class="text-slate-400 mb-4">Rows are models. Columns are visual skills. Each skill uses a distinct color family; darker cells mean higher scores.</p>
+            <div id="heatmapLegend" class="flex flex-wrap gap-3 mb-4 text-xs text-slate-600"></div>
             <div id="heatmap" class="overflow-x-auto"></div>
           </div>
         </div>
       </div>
     </section>
 
+    <section id="families" class="max-w-7xl mx-auto px-6 pb-24">
+      <div class="fade-up mb-8">
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 2</p>
+        <h2 class="text-3xl md:text-5xl font-black mb-4">Model families, not just models</h2>
+        <p class="text-slate-300 text-lg max-w-4xl">Aggregating by family reveals broader patterns that are hidden in a giant leaderboard.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="fade-up glass rounded-[2rem] p-5">
+          <h3 class="text-2xl font-bold mb-2">Family average score</h3>
+          <p class="text-slate-400 mb-4">Average performance by model family.</p>
+          <div class="chart-wrap"><canvas id="familyBarChart"></canvas></div>
+        </div>
+        <div class="fade-up glass rounded-[2rem] p-5">
+          <h3 class="text-2xl font-bold mb-2">Family skill profile</h3>
+          <p class="text-slate-400 mb-4">Select a family to see its average strengths.</p>
+          <select id="familyProfileSelect" class="w-full mb-5 rounded-xl bg-slate-900 border border-white/15 p-3 text-white"></select>
+          <div class="chart-wrap"><canvas id="familyRadarChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="typeComparison" class="max-w-7xl mx-auto px-6 pb-24">
+      <div class="fade-up glass rounded-[2rem] p-5 md:p-8">
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 3</p>
+        <h2 class="text-3xl md:text-5xl font-black mb-4">Open-source vs proprietary VLMs</h2>
+        <p class="text-slate-300 text-lg max-w-4xl mb-6">This grouped chart compares the two model types across visual skill categories.</p>
+        <div class="chart-wrap"><canvas id="typeComparisonChart"></canvas></div>
+      </div>
+    </section>
+
+    <section id="timeline" class="max-w-7xl mx-auto px-6 pb-24">
+      <div class="fade-up glass rounded-[2rem] p-5 md:p-8">
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 4</p>
+        <h2 class="text-3xl md:text-5xl font-black mb-4">Release timeline</h2>
+        <p class="text-slate-300 text-lg max-w-4xl mb-6">Each point is a model. The chart shows how model performance changes over release time.</p>
+        <div class="chart-wrap"><canvas id="timelineScatterChart"></canvas></div>
+      </div>
+    </section>
+
     <section id="comparison" class="max-w-7xl mx-auto px-6 pb-24">
       <div class="fade-up glass rounded-[2rem] p-5 md:p-8">
-        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 2</p>
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 5</p>
         <h2 class="text-3xl md:text-5xl font-black mb-4">Compare selected models</h2>
-        <p class="text-slate-300 text-lg max-w-4xl mb-6">
-          Choose models from the dropdowns. The radar chart shows their skill profiles side by side.
-        </p>
+        <p class="text-slate-300 text-lg max-w-4xl mb-6">Choose models from the dropdowns. The radar chart shows their skill profiles side by side.</p>
         <div class="grid md:grid-cols-3 gap-4 mb-6">
           <select id="modelA" class="rounded-xl bg-slate-900 border border-white/15 p-3 text-white"></select>
           <select id="modelB" class="rounded-xl bg-slate-900 border border-white/15 p-3 text-white"></select>
           <select id="modelC" class="rounded-xl bg-slate-900 border border-white/15 p-3 text-white"></select>
         </div>
-        <canvas id="radarChart" height="145"></canvas>
+        <div class="chart-wrap"><canvas id="radarChart"></canvas></div>
       </div>
     </section>
 
     <section id="chooser" class="max-w-7xl mx-auto px-6 pb-24">
       <div class="fade-up glass rounded-[2rem] p-5 md:p-8">
-        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 3</p>
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 6</p>
         <h2 class="text-3xl md:text-5xl font-black mb-4">Build your own VLM score</h2>
-        <p class="text-slate-300 text-lg max-w-4xl mb-8">
-          Move the sliders to decide which visual skills matter most. The website recommends the best model for your priorities.
-        </p>
+        <p class="text-slate-300 text-lg max-w-4xl mb-8">Move the sliders to decide which visual skills matter most. The website recommends the best model for your priorities.</p>
         <div class="grid lg:grid-cols-2 gap-8">
           <div id="weightControls" class="space-y-4"></div>
           <div class="rounded-3xl border border-cyan-300/20 bg-cyan-300/10 p-6">
             <h3 class="text-2xl font-black mb-4">Recommended model</h3>
-            <div id="recommendedModel" class="text-5xl font-black bg-gradient-to-r from-cyan-200 to-fuchsia-200 bg-clip-text text-transparent mb-4">-</div>
+            <div id="recommendedModel" class="text-4xl md:text-5xl font-black bg-gradient-to-r from-blue-700 to-cyan-700 bg-clip-text text-transparent mb-4">-</div>
             <p class="text-slate-300 mb-6">This ranking updates instantly when you adjust the sliders.</p>
             <div id="customRanking" class="space-y-3"></div>
           </div>
@@ -175,12 +235,84 @@
 
     <section id="scatter" class="max-w-7xl mx-auto px-6 pb-24">
       <div class="fade-up glass rounded-[2rem] p-5 md:p-8">
-        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 4</p>
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 7</p>
         <h2 class="text-3xl md:text-5xl font-black mb-4">Model scale vs. performance</h2>
-        <p class="text-slate-300 text-lg max-w-4xl mb-8">
-          This scatter plot shows whether larger model families tend to have stronger average scores.
-        </p>
-        <canvas id="scatterChart" height="130"></canvas>
+        <p class="text-slate-300 text-lg max-w-4xl mb-8">This scatter plot shows whether larger models tend to have stronger average scores. Unknown sizes are excluded.</p>
+        <div class="chart-wrap"><canvas id="scatterChart"></canvas></div>
+      </div>
+    </section>
+
+    <section id="coverage" class="max-w-7xl mx-auto px-6 pb-24">
+      <div class="fade-up glass rounded-[2rem] p-5 md:p-8">
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 8</p>
+        <h2 class="text-3xl md:text-5xl font-black mb-4">Benchmark coverage</h2>
+        <p class="text-slate-300 text-lg max-w-4xl mb-8">Some models have many reported benchmarks, while others are evaluated on fewer tasks. Coverage affects how much confidence we should place in comparisons.</p>
+        <div class="chart-coverage"><canvas id="coverageChart"></canvas></div>
+      </div>
+    </section>
+
+
+    <section id="distributions" class="max-w-7xl mx-auto px-6 pb-24">
+      <div class="fade-up mb-8">
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 9</p>
+        <h2 class="text-3xl md:text-5xl font-black mb-4">Dataset distributions</h2>
+        <p class="text-slate-300 text-lg max-w-4xl">Pie charts and histograms summarize the whole leaderboard instead of only showing top-ranked models.</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="fade-up glass rounded-[2rem] p-5">
+          <h3 class="text-2xl font-bold mb-2">Open-source vs proprietary share</h3>
+          <p class="text-slate-400 mb-4">A 2D pie chart of model type distribution.</p>
+          <div class="chart-pie"><canvas id="typePieChart"></canvas></div>
+        </div>
+        <div class="fade-up glass rounded-[2rem] p-5">
+          <h3 class="text-2xl font-bold mb-2">Top family share</h3>
+          <p class="text-slate-400 mb-4">A 2D pie chart of the largest model families in the dataset.</p>
+          <div class="chart-pie"><canvas id="familyPieChart"></canvas></div>
+        </div>
+      </div>
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="fade-up glass rounded-[2rem] p-5">
+          <h3 class="text-2xl font-bold mb-2">Average score histogram</h3>
+          <p class="text-slate-400 mb-4">How model scores are distributed.</p>
+          <div class="chart-wrap"><canvas id="scoreHistogramChart"></canvas></div>
+        </div>
+        <div class="fade-up glass rounded-[2rem] p-5">
+          <h3 class="text-2xl font-bold mb-2">Model size histogram</h3>
+          <p class="text-slate-400 mb-4">Distribution of parameter sizes when available.</p>
+          <div class="chart-wrap"><canvas id="sizeHistogramChart"></canvas></div>
+        </div>
+        <div class="fade-up glass rounded-[2rem] p-5">
+          <h3 class="text-2xl font-bold mb-2">Skill gap histogram</h3>
+          <p class="text-slate-400 mb-4">How uneven model skill profiles are.</p>
+          <div class="chart-wrap"><canvas id="skillGapHistogramChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="drilldown" class="max-w-7xl mx-auto px-6 pb-24">
+      <div class="fade-up glass rounded-[2rem] p-5 md:p-8">
+        <p class="text-cyan-100 font-semibold mb-3">Interactive Visualization 10</p>
+        <h2 class="text-3xl md:text-5xl font-black mb-4">Model benchmark drill-down</h2>
+        <p class="text-slate-300 text-lg max-w-4xl mb-6">Select one model and one benchmark to inspect fine-grained subcategory scores from <code>details.json</code>.</p>
+
+        <div class="grid md:grid-cols-2 gap-4 mb-6">
+          <select id="drillModel" class="rounded-xl bg-slate-900 border border-white/15 p-3 text-white"></select>
+          <select id="drillBenchmark" class="rounded-xl bg-slate-900 border border-white/15 p-3 text-white"></select>
+        </div>
+
+        <div class="grid lg:grid-cols-[360px_1fr] gap-6">
+          <div id="modelMetaCard" class="rounded-3xl border border-white/10 bg-white/5 p-5"></div>
+          <div class="grid gap-6">
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+              <h3 class="text-2xl font-bold mb-3">Subscore bar chart</h3>
+              <div class="chart-tall"><canvas id="drillBarChart"></canvas></div>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+              <h3 class="text-2xl font-bold mb-3">Top subscore radar</h3>
+              <div class="chart-wrap"><canvas id="drillRadarChart"></canvas></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -191,13 +323,22 @@
           <div>
             <h3 class="text-xl font-bold text-white mb-2">Dataset source</h3>
             <p>
-              This website is designed for VLM leaderboard-style data from OpenCompass/VLMEvalKit. The current demo includes 84 simulated model rows across 6 skill categories to demonstrate the big-data visualization design.
+              This website uses benchmark data from the OpenCompass/OpenVLM leaderboard, accessed through the public OpenVLM JSON dataset:
+              <a href="http://opencompass.openxlab.space/assets/OpenVLM.json" target="_blank" class="text-cyan-200 font-semibold underline">
+                OpenVLM.json
+              </a>.
+              The raw dataset contains nested records for each vision-language model, including model metadata, release date, parameter size, open-source status, and benchmark results across tasks such as MMBench, MMMU, MathVista, OCRBench, AI2D, MMVet, SEEDBench, and others.
             </p>
           </div>
           <div>
             <h3 class="text-xl font-bold text-white mb-2">Data preparation</h3>
             <p>
-              Raw benchmark scores should be grouped into audience-friendly skill categories, normalized to a 0–100 scale, filtered for missing values, and organized by model family and model type.
+              Raw benchmark scores are grouped into six audience-friendly visual skill categories, normalized to a 0–100 scale, filtered for missing values, and organized by model family, model type, parameter size, release time, and benchmark coverage.
+            </p>
+            <p class="mt-3">
+              A Python preprocessing script converts the raw JSON into four website-ready files:
+              <code>data.csv</code>, <code>timeline.csv</code>, <code>family_summary.json</code>, and <code>details.json</code>.
+              These files power the dashboard’s ranking charts, heatmaps, timeline views, family comparisons, and model-level benchmark drill-downs.
             </p>
           </div>
         </div>
@@ -206,9 +347,12 @@
   </main>
 
   <script>
-    // const modelFamilies = ["GPT", "Gemini", "Claude", "Qwen", "InternVL", "LLaVA", "DeepSeek", "MiniCPM", "Yi", "CogVLM", "Idefics", "BLIP", "Kosmos", "PaliGemma"];
     let modelFamilies = [];
-    
+    let models = [];
+    let timelineRows = [];
+    let familySummary = {};
+    let details = {};
+
     const skills = [
       { key: "generalVQA", label: "General VQA", description: "Answering everyday questions about images." },
       { key: "ocr", label: "OCR", description: "Reading text inside screenshots, documents, signs, and figures." },
@@ -218,50 +362,199 @@
       { key: "knowledge", label: "Knowledge", description: "Connecting image content with broader world knowledge." }
     ];
 
-    function seededScore(i, j, base = 70) {
-      const wave = Math.sin(i * 1.7 + j * 2.3) * 9 + Math.cos(i * 0.9 - j * 1.1) * 6;
-      return Math.max(42, Math.min(97, Math.round(base + wave + i * 0.35 + j * 1.1)));
+    const chartTextColor = "rgba(15,23,42,0.78)";
+    const gridColor = "rgba(15,23,42,0.10)";
+
+    // Formal but clearly distinguishable chart colors.
+    const openColor = "rgba(37,99,235,0.82)";       // blue
+    const proprietaryColor = "rgba(162,28,175,0.78)"; // teal
+    const cyan = openColor;
+    const fuchsia = proprietaryColor;
+    const violet = "rgba(79,70,229,0.76)";
+    const amber = "rgba(217,119,6,0.76)";
+    const emerald = "rgba(5,150,105,0.76)";
+    const rose = "rgba(190,24,93,0.76)";
+
+    function recommendationBarColor(idx) {
+      const colors = [
+        "#581c87", // rank 1: darkest
+        "#6b21a8",
+        "#7e22ce",
+        "#9333ea",
+        "#a855f7",
+        "#c084fc",
+        "#d8b4fe",
+        "#e9d5ff"  // rank 8: lightest
+      ];
+      return colors[idx % colors.length];
     }
 
-    let models = [];
+    // Distinguishable heatmap column palettes.
+    // Each skill has a different hue, but score intensity is shown by shade.
+    const skillPalettes = {
+      generalVQA: { label: "General VQA", light: [219,234,254], dark: [37,99,235] },      // blue
+      ocr: { label: "OCR", light: [204,251,241], dark: [13,148,136] },                    // teal
+      chartDoc: { label: "Charts & Docs", light: [237,233,254], dark: [109,40,217] },    // purple
+      spatial: { label: "Spatial", light: [220,252,231], dark: [22,163,74] },             // green
+      mathScience: { label: "Math & Science", light: [254,243,199], dark: [217,119,6] },  // amber
+      knowledge: { label: "Knowledge", light: [252,231,243], dark: [219,39,119] }         // rose
+    };
 
-    async function loadCSVData() {
-    const response = await fetch("data.csv");
-    const text = await response.text();
-
-    const lines = text.trim().split("\n");
-    const headers = lines[0].split(",").map(h => h.trim());
-
-    models = lines.slice(1).map(line => {
-        const values = line.split(",").map(v => v.trim());
-        const row = {};
-        headers.forEach((h, i) => row[h] = values[i]);
-
-        return {
-        name: row.name,
-        family: row.family,
-        type: row.type,
-        size: row.size === "Unknown" ? 50 : Number(row.size),
-        generalVQA: Number(row.generalVQA),
-        ocr: Number(row.ocr),
-        chartDoc: Number(row.chartDoc),
-        spatial: Number(row.spatial),
-        mathScience: Number(row.mathScience),
-        knowledge: Number(row.knowledge),
-        };
-    });
-
-    modelFamilies = [...new Set(models.map(m => m.family))];
+    function mixColor(light, dark, t) {
+      const clamp = Math.max(0, Math.min(1, t));
+      return light.map((v, i) => Math.round(v + (dark[i] - v) * clamp));
     }
 
-
-    function average(model) {
-      return Math.round(skills.reduce((sum, skill) => sum + model[skill.key], 0) / skills.length);
+    function heatmapCellStyle(skillKey, value) {
+      const palette = skillPalettes[skillKey] || skillPalettes.generalVQA;
+      const v = Math.max(0, Math.min(100, Number(value) || 0));
+      const t = 0.20 + 0.80 * (v / 100);
+      const [r, g, b] = mixColor(palette.light, palette.dark, t);
+      const fg = v >= 68 ? "#ffffff" : "#0f172a";
+      return `background: rgb(${r},${g},${b}); color: ${fg}; font-weight: 800;`;
     }
 
-    function gap(model) {
-      const values = skills.map(skill => model[skill.key]);
-      return Math.max(...values) - Math.min(...values);
+    let trendChart, rankingChart, radarChart, scatterChart, familyBarChart, familyRadarChart, typeComparisonChart, timelineScatterChart, coverageChart, drillBarChart, drillRadarChart, typePieChart, familyPieChart, scoreHistogramChart, sizeHistogramChart, skillGapHistogramChart;
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+        if (char === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (char === '"') { inQuotes = !inQuotes; }
+        else if (char === ',' && !inQuotes) { row.push(cell); cell = ""; }
+        else if ((char === '\n' || char === '\r') && !inQuotes) {
+          if (char === '\r' && next === '\n') i++;
+          row.push(cell); cell = "";
+          if (row.some(v => v.trim() !== "")) rows.push(row);
+          row = [];
+        } else { cell += char; }
+      }
+      if (cell.length || row.length) { row.push(cell); rows.push(row); }
+      const headers = rows[0].map(h => h.trim());
+      return rows.slice(1).map(values => {
+        const obj = {};
+        headers.forEach((h, i) => obj[h] = (values[i] || "").trim());
+        return obj;
+      });
+    }
+
+    function num(value, fallback = 0) {
+      const n = Number(value);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function monthKey(dateText) {
+      if (!dateText || dateText === "Unknown") return null;
+      const match = String(dateText).match(/(\d{4})[-\/](\d{1,2})/);
+      if (!match) return null;
+      const y = Number(match[1]);
+      const m = Number(match[2]);
+      if (!y || !m) return null;
+      return `${y}-${String(m).padStart(2, "0")}`;
+    }
+
+    function monthIndex(dateText) {
+      const key = monthKey(dateText);
+      if (!key) return null;
+      const [y, m] = key.split("-").map(Number);
+      return y * 12 + (m - 1);
+    }
+
+    function monthLabelFromIndex(idx) {
+      const y = Math.floor(idx / 12);
+      const m = idx % 12;
+      return new Date(y, m, 1).toLocaleDateString("en-US", { year: "numeric", month: "short" });
+    }
+
+    function safeAvg(model) {
+      if (Number.isFinite(Number(model.avg))) return Number(model.avg);
+      return Math.round(skills.reduce((sum, skill) => sum + num(model[skill.key]), 0) / skills.length);
+    }
+
+    function safeGap(model) {
+      if (Number.isFinite(Number(model.skill_gap))) return Number(model.skill_gap);
+      const values = skills.map(skill => num(model[skill.key]));
+      return Math.round((Math.max(...values) - Math.min(...values)) * 10) / 10;
+    }
+
+    async function fetchTextIfExists(path) {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error(`${path} not found`);
+      return response.text();
+    }
+
+    async function loadData() {
+      const dataText = await fetchTextIfExists("data.csv");
+      models = parseCSV(dataText).map(row => ({
+        ...row,
+        size: row.size === "Unknown" || row.size === "" ? null : Number(row.size),
+        year: row.year === "Unknown" || row.year === "" ? null : Number(row.year),
+        generalVQA: num(row.generalVQA),
+        ocr: num(row.ocr),
+        chartDoc: num(row.chartDoc),
+        spatial: num(row.spatial),
+        mathScience: num(row.mathScience),
+        knowledge: num(row.knowledge),
+        avg: num(row.avg),
+        skill_gap: num(row.skill_gap),
+        num_benchmarks: num(row.num_benchmarks),
+        monthKey: monthKey(row.time),
+        monthIndex: monthIndex(row.time),
+      }));
+      modelFamilies = [...new Set(models.map(m => m.family).filter(Boolean))].sort();
+
+      try {
+        timelineRows = parseCSV(await fetchTextIfExists("timeline.csv")).map(row => ({
+          ...row,
+          year: row.year === "Unknown" || row.year === "" ? null : Number(row.year),
+          avg: num(row.avg),
+          size: row.size === "Unknown" || row.size === "" ? null : Number(row.size),
+          monthKey: monthKey(row.time),
+          monthIndex: monthIndex(row.time),
+        })).filter(row => row.monthIndex !== null || row.year);
+      } catch (e) { timelineRows = models.filter(m => m.year).map(m => ({ ...m })); }
+
+      try { familySummary = JSON.parse(await fetchTextIfExists("family_summary.json")); }
+      catch (e) { familySummary = buildFamilySummaryFromModels(); }
+
+      try { details = JSON.parse(await fetchTextIfExists("details.json")); }
+      catch (e) { details = {}; }
+
+      document.getElementById("topN").max = Math.max(10, models.length);
+    }
+
+    function buildFamilySummaryFromModels() {
+      const grouped = {};
+      models.forEach(m => {
+        if (!grouped[m.family]) grouped[m.family] = [];
+        grouped[m.family].push(m);
+      });
+      const out = {};
+      Object.entries(grouped).forEach(([family, rows]) => {
+        out[family] = { num_models: rows.length };
+        skills.forEach(s => out[family][s.key] = Math.round(rows.reduce((a, r) => a + r[s.key], 0) / rows.length * 10) / 10);
+        out[family].avg = Math.round(rows.reduce((a, r) => a + safeAvg(r), 0) / rows.length * 10) / 10;
+      });
+      return out;
+    }
+
+    function chartOptions(extra = {}) {
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: chartTextColor } },
+          tooltip: { backgroundColor: "#ffffff", titleColor: "#0f172a", bodyColor: "#334155", borderColor: "rgba(15,23,42,0.15)", borderWidth: 1 }
+        },
+        scales: {
+          x: { ticks: { color: chartTextColor }, grid: { color: gridColor } },
+          y: { ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 0, suggestedMax: 100 }
+        },
+        ...extra
+      };
     }
 
     function filteredModels() {
@@ -271,266 +564,409 @@
       const rankBy = document.getElementById("rankBy").value;
 
       let rows = models.filter(m => (type === "All" || m.type === type) && (family === "All" || m.family === family));
-      rows = rows.map(m => ({ ...m, average: average(m), gap: gap(m) }));
-      rows.sort((a, b) => rankBy === "gap" ? a.gap - b.gap : b[rankBy] - a[rankBy]);
+      rows = rows.map(m => ({ ...m, avg: safeAvg(m), skill_gap: safeGap(m) }));
+      rows.sort((a, b) => rankBy === "skill_gap" ? a.skill_gap - b.skill_gap : num(b[rankBy]) - num(a[rankBy]));
       return rows.slice(0, topN);
     }
 
-    let trendChart, rankingChart, radarChart, scatterChart;
-    const chartTextColor = "rgba(255,255,255,0.75)";
-    const gridColor = "rgba(255,255,255,0.12)";
-
-    function initTrendChart() {
-      trendChart = new Chart(document.getElementById("trendChart"), {
-        type: "line",
-        data: {
-          labels: ["2022", "2023", "2024", "2025", "2026"],
-          datasets: [{
-            label: "Average VLM score",
-            data: [55, 67, 78, 86, 91],
-            borderColor: "#67e8f9",
-            backgroundColor: "rgba(103,232,249,0.15)",
-            tension: 0.35,
-            fill: true,
-            pointRadius: 5,
-            pointHoverRadius: 8
-          }]
-        },
-        options: chartOptions()
-      });
-    }
-
-    function chartOptions(extra = {}) {
-      return {
-        responsive: true,
-        plugins: {
-          legend: { labels: { color: chartTextColor } },
-          tooltip: { backgroundColor: "#020617", borderColor: "rgba(255,255,255,0.2)", borderWidth: 1 }
-        },
-        scales: {
-          x: { ticks: { color: chartTextColor }, grid: { color: gridColor } },
-          y: { ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 40, suggestedMax: 100 }
-        },
-        ...extra
-      };
-    }
-
-    function updateRankingChart() {
-      const rows = filteredModels();
-      const rankBy = document.getElementById("rankBy").value;
-      const label = rankBy === "gap" ? "Skill gap, lower is better" : rankBy === "average" ? "Average score" : skills.find(s => s.key === rankBy)?.label;
-      const data = rows.map(m => rankBy === "gap" ? m.gap : m[rankBy]);
-      const labels = rows.map(m => m.name);
-
-      if (rankingChart) rankingChart.destroy();
-      rankingChart = new Chart(document.getElementById("rankingChart"), {
-        type: "bar",
-        data: {
-          labels,
-          datasets: [{ label, data, backgroundColor: rows.map(m => m.type === "Open-source" ? "rgba(103,232,249,0.75)" : "rgba(240,171,252,0.75)") }]
-        },
-        options: chartOptions({
-          scales: {
-            x: { ticks: { color: chartTextColor, maxRotation: 70, minRotation: 40 }, grid: { color: gridColor } },
-            y: { ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 0, suggestedMax: rankBy === "gap" ? 60 : 100 }
-          }
-        })
-      });
-
-      updateHeatmap(rows);
-    }
-
-    function updateHeatmap(rows) {
-      const container = document.getElementById("heatmap");
-      let html = `<table class="min-w-full text-sm"><thead><tr><th class="text-left p-2 text-slate-300">Model</th>`;
-      skills.forEach(s => html += `<th class="p-2 text-slate-300">${s.label}</th>`);
-      html += `<th class="p-2 text-slate-300">Avg</th></tr></thead><tbody>`;
-      rows.forEach(m => {
-        html += `<tr class="border-t border-white/10"><td class="p-2 font-semibold whitespace-nowrap">${m.name}<span class="ml-2 text-xs text-slate-400">${m.type}</span></td>`;
-        skills.forEach(s => {
-          const val = m[s.key];
-          const alpha = Math.max(0.15, val / 100);
-          html += `<td class="p-2 text-center"><div class="rounded-lg px-2 py-1" style="background: rgba(103,232,249,${alpha}); color: #020617; font-weight: 700;">${val}</div></td>`;
-        });
-        html += `<td class="p-2 text-center font-bold text-cyan-200">${m.average}</td></tr>`;
-      });
-      html += `</tbody></table>`;
-      container.innerHTML = html;
-    }
-
-    function populateDropdowns() {
-        const familyFilter = document.getElementById("familyFilter");
-        familyFilter.innerHTML = "<option>All</option>";
-
-        modelFamilies.forEach(f => {
-            const option = document.createElement("option");
-            option.textContent = f;
-            familyFilter.appendChild(option);
-        });
-
-        ["modelA", "modelB", "modelC"].forEach((id, idx) => {
-            const select = document.getElementById(id);
-            select.innerHTML = "";
-
-            models.forEach(m => {
-            const option = document.createElement("option");
-            option.value = m.name;
-            option.textContent = m.name;
-            select.appendChild(option);
-            });
-
-            // Pick actual models from data.csv instead of hardcoded demo names
-            if (models[idx]) {
-            select.value = models[idx].name;
-            }
-        });
-        }
-
-        function updateRadarChart() {
-            const selected = ["modelA", "modelB", "modelC"]
-                .map(id => {
-                const select = document.getElementById(id);
-                return models.find(m => m.name === select.value);
-                })
-                .filter(Boolean);
-
-            if (!selected.length) {
-                console.warn("No valid models selected for radar chart.");
-                return;
-            }
-
-            if (radarChart) radarChart.destroy();
-
-            radarChart = new Chart(document.getElementById("radarChart"), {
-                type: "radar",
-                data: {
-                labels: skills.map(s => s.label),
-                datasets: selected.map((m, idx) => ({
-                    label: m.name,
-                    data: skills.map(s => Number(m[s.key]) || 0),
-                    borderColor: ["#67e8f9", "#f0abfc", "#c4b5fd"][idx],
-                    backgroundColor: [
-                    "rgba(103,232,249,0.15)",
-                    "rgba(240,171,252,0.15)",
-                    "rgba(196,181,253,0.15)"
-                    ][idx],
-                    pointRadius: 4
-                }))
-                },
-                options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                    labels: {
-                        color: chartTextColor
-                    }
-                    }
-                },
-                scales: {
-                    r: {
-                    min: 0,
-                    max: 100,
-                    grid: { color: gridColor },
-                    angleLines: { color: gridColor },
-                    pointLabels: { color: chartTextColor },
-                    ticks: {
-                        color: chartTextColor,
-                        backdropColor: "transparent"
-                    }
-                    }
-                }
-                }
-            });
-            }
-
-    const weights = { generalVQA: 3, ocr: 3, chartDoc: 3, spatial: 3, mathScience: 3, knowledge: 3 };
-
-    function weightedScore(m) {
-      const total = Object.values(weights).reduce((a, b) => a + b, 0) || 1;
-      return Math.round(skills.reduce((sum, s) => sum + m[s.key] * weights[s.key], 0) / total);
-    }
-
-    function initWeightControls() {
-      const container = document.getElementById("weightControls");
-      skills.forEach(s => {
-        const row = document.createElement("div");
-        row.className = "rounded-2xl border border-white/10 bg-white/5 p-4";
-        row.innerHTML = `
-          <div class="flex justify-between mb-3">
-            <span class="font-semibold">${s.label}</span>
-            <span class="text-cyan-200 font-bold" id="weight-${s.key}">3</span>
-          </div>
-          <input type="range" min="0" max="5" value="3" class="w-full" id="slider-${s.key}" />
-        `;
-        container.appendChild(row);
-        row.querySelector("input").addEventListener("input", e => {
-          weights[s.key] = Number(e.target.value);
-          document.getElementById(`weight-${s.key}`).textContent = e.target.value;
-          updateCustomRanking();
-        });
-      });
-    }
-
-    function updateCustomRanking() {
-      const rows = models.map(m => ({ ...m, custom: weightedScore(m) })).sort((a, b) => b.custom - a.custom).slice(0, 8);
-      document.getElementById("recommendedModel").textContent = rows[0].name;
-      document.getElementById("customRanking").innerHTML = rows.map((m, idx) => `
-        <div class="flex items-center gap-3">
-          <span class="w-7 text-slate-400">#${idx + 1}</span>
-          <div class="flex-1 h-3 rounded-full bg-white/10 overflow-hidden">
-            <div class="h-full bg-cyan-300 transition-all" style="width:${m.custom}%"></div>
-          </div>
-          <span class="w-28 text-sm font-semibold truncate">${m.name}</span>
-          <span class="w-10 text-right text-cyan-200 font-bold">${m.custom}</span>
+    function initSummaryCards() {
+      const totalModels = models.length;
+      const totalFamilies = modelFamilies.length;
+      const openModels = models.filter(m => m.type === "Open-source").length;
+      const avgBench = Math.round(models.reduce((a, m) => a + num(m.num_benchmarks), 0) / Math.max(1, totalModels));
+      const cards = [
+        [totalModels, "models visualized"],
+        [totalFamilies, "model families"],
+        [`${Math.round(openModels / Math.max(1, totalModels) * 100)}%`, "open-source"],
+        [avgBench, "avg. benchmarks/model"],
+      ];
+      document.getElementById("summaryCards").innerHTML = cards.map(([value, label]) => `
+        <div class="glass rounded-3xl p-6 card-hover">
+          <div class="text-4xl font-black text-cyan-200 mb-2">${value}</div>
+          <div class="text-slate-300">${label}</div>
         </div>
       `).join("");
-    }
-
-    function initScatterChart() {
-      scatterChart = new Chart(document.getElementById("scatterChart"), {
-        type: "scatter",
-        data: {
-          datasets: [
-            {
-              label: "Open-source",
-              data: models.filter(m => m.type === "Open-source").map(m => ({ x: m.size, y: average(m), label: m.name })),
-              backgroundColor: "rgba(103,232,249,0.7)"
-            },
-            {
-              label: "Proprietary",
-              data: models.filter(m => m.type === "Proprietary").map(m => ({ x: m.size, y: average(m), label: m.name })),
-              backgroundColor: "rgba(240,171,252,0.7)"
-            }
-          ]
-        },
-        options: chartOptions({
-          plugins: {
-            legend: { labels: { color: chartTextColor } },
-            tooltip: {
-              callbacks: {
-                label: ctx => `${ctx.raw.label}: scale ${ctx.raw.x}, avg ${ctx.raw.y}`
-              }
-            }
-          },
-          scales: {
-            x: { title: { display: true, text: "Relative model scale", color: chartTextColor }, ticks: { color: chartTextColor }, grid: { color: gridColor } },
-            y: { title: { display: true, text: "Average score", color: chartTextColor }, ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 50, suggestedMax: 100 }
-          }
-        })
-      });
     }
 
     function initSkillCards() {
       const container = document.getElementById("skillCards");
       const icons = ["👁️", "🔤", "📊", "🧭", "🧠", "📚"];
       container.innerHTML = skills.map((s, idx) => `
-        <div class="fade-up card-hover glass rounded-3xl p-6 cursor-pointer" onclick="document.getElementById('rankBy').value='${s.key}'; updateRankingChart(); location.hash='dashboard';">
+        <button type="button" class="fade-up card-hover glass rounded-3xl p-6 cursor-pointer text-left w-full" onclick="document.getElementById('rankBy').value='${s.key}'; updateRankingChart(); location.hash='dashboard';">
           <div class="text-3xl mb-4">${icons[idx]}</div>
           <h3 class="text-xl font-bold mb-2">${s.label}</h3>
           <p class="text-slate-300 leading-relaxed">${s.description}</p>
           <p class="mt-4 text-sm text-cyan-200 font-semibold">Click to rank models by this skill</p>
-        </div>
+        </button>
       `).join("");
+    }
+
+    function initTrendChart() {
+      const byMonth = {};
+      timelineRows.forEach(row => {
+        const idx = row.monthIndex ?? monthIndex(row.time);
+        if (idx === null || idx === undefined) return;
+        if (!byMonth[idx]) byMonth[idx] = [];
+        byMonth[idx].push(num(row.avg));
+      });
+      const monthIndexes = Object.keys(byMonth).map(Number).sort((a, b) => a - b);
+      const labels = monthIndexes.map(monthLabelFromIndex);
+      const data = monthIndexes.map(idx => Math.round(byMonth[idx].reduce((a, v) => a + v, 0) / byMonth[idx].length * 10) / 10);
+
+      if (trendChart) trendChart.destroy();
+      trendChart = new Chart(document.getElementById("trendChart"), {
+        type: "line",
+        data: { labels, datasets: [{ label: "Average score by release month", data, borderColor: "#0284c7", backgroundColor: "rgba(2,132,199,0.14)", tension: 0.35, fill: true, pointRadius: 4, pointHoverRadius: 8 }] },
+        options: chartOptions({
+          plugins: { legend: { labels: { color: chartTextColor } }, tooltip: { backgroundColor: "#ffffff", titleColor: "#0f172a", bodyColor: "#334155", borderColor: "rgba(15,23,42,0.15)", borderWidth: 1 } },
+          scales: {
+            x: { ticks: { color: chartTextColor, maxRotation: 65, minRotation: 35 }, grid: { color: gridColor } },
+            y: { ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 0, suggestedMax: 100 }
+          }
+        })
+      });
+    }
+
+    function updateRankingChart() {
+      const rows = filteredModels();
+      const rankBy = document.getElementById("rankBy").value;
+      const label = rankBy === "skill_gap" ? "Skill gap, lower is better" : rankBy === "avg" ? "Average score" : rankBy === "num_benchmarks" ? "Benchmark coverage" : skills.find(s => s.key === rankBy)?.label;
+      const data = rows.map(m => rankBy === "skill_gap" ? m.skill_gap : num(m[rankBy]));
+      const labels = rows.map(m => m.name);
+
+      if (rankingChart) rankingChart.destroy();
+      rankingChart = new Chart(document.getElementById("rankingChart"), {
+        type: "bar",
+        data: { labels, datasets: [{ label, data, backgroundColor: rows.map(m => m.type === "Open-source" ? cyan : fuchsia) }] },
+        options: chartOptions({ indexAxis: "y", scales: { x: { ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 0, suggestedMax: rankBy === "num_benchmarks" ? undefined : 100 }, y: { ticks: { color: chartTextColor, autoSkip: false }, grid: { color: gridColor } } } })
+      });
+      updateHeatmap(rows);
+    }
+
+    function updateHeatmap(rows) {
+      const legend = document.getElementById("heatmapLegend");
+      if (legend) {
+        legend.innerHTML = skills.map(s => {
+          const p = skillPalettes[s.key];
+          return `<span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1"><span class="h-3 w-3 rounded-full" style="background: rgb(${p.dark[0]},${p.dark[1]},${p.dark[2]})"></span>${s.label}</span>`;
+        }).join("");
+      }
+      const container = document.getElementById("heatmap");
+      let html = `<table class="min-w-full text-sm"><thead><tr><th class="text-left p-2 text-slate-300">Model</th>`;
+      skills.forEach(s => html += `<th class="p-2 text-slate-300">${s.label}</th>`);
+      html += `<th class="p-2 text-slate-300">Avg</th><th class="p-2 text-slate-300">Coverage</th></tr></thead><tbody>`;
+      rows.forEach(m => {
+        html += `<tr class="border-t border-white/10"><td class="p-2 font-semibold whitespace-nowrap">${m.name}<span class="ml-2 text-xs text-slate-400">${m.type}</span></td>`;
+        skills.forEach(s => {
+          const val = num(m[s.key]);
+          const style = heatmapCellStyle(s.key, val);
+          html += `<td class="p-2 text-center"><div class="rounded-lg px-2 py-1 shadow-sm" style="${style}">${val.toFixed(1)}</div></td>`;
+        });
+        html += `<td class="p-2 text-center font-bold text-cyan-200">${safeAvg(m).toFixed(1)}</td><td class="p-2 text-center text-slate-300">${num(m.num_benchmarks)}</td></tr>`;
+      });
+      html += `</tbody></table>`;
+      container.innerHTML = html;
+    }
+
+    function populateDropdowns() {
+      const familyFilter = document.getElementById("familyFilter");
+      familyFilter.innerHTML = "<option>All</option>";
+      modelFamilies.forEach(f => {
+        const option = document.createElement("option");
+        option.textContent = f;
+        familyFilter.appendChild(option);
+      });
+
+      ["modelA", "modelB", "modelC", "drillModel"].forEach((id, idx) => {
+        const select = document.getElementById(id);
+        select.innerHTML = "";
+        models.forEach(m => {
+          const option = document.createElement("option");
+          option.value = m.name;
+          option.textContent = m.name;
+          select.appendChild(option);
+        });
+        if (models[idx]) select.value = models[idx].name;
+      });
+
+      const familyProfileSelect = document.getElementById("familyProfileSelect");
+      familyProfileSelect.innerHTML = "";
+      Object.keys(familySummary).forEach(f => {
+        const option = document.createElement("option");
+        option.value = f;
+        option.textContent = f;
+        familyProfileSelect.appendChild(option);
+      });
+    }
+
+    function updateRadarChart() {
+      const selected = ["modelA", "modelB", "modelC"].map(id => models.find(m => m.name === document.getElementById(id).value)).filter(Boolean);
+      if (!selected.length) return;
+      if (radarChart) radarChart.destroy();
+      radarChart = new Chart(document.getElementById("radarChart"), {
+        type: "radar",
+        data: { labels: skills.map(s => s.label), datasets: selected.map((m, idx) => ({ label: m.name, data: skills.map(s => num(m[s.key])), borderColor: ["#2563eb", "#0d9488", "#db2777"][idx], backgroundColor: ["rgba(37,99,235,0.14)", "rgba(13,148,136,0.14)", "rgba(219,39,119,0.15)"][idx], pointRadius: 4 })) },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: chartTextColor } } }, scales: { r: { min: 0, max: 100, grid: { color: gridColor }, angleLines: { color: gridColor }, pointLabels: { color: chartTextColor }, ticks: { color: chartTextColor, backdropColor: "transparent" } } } }
+      });
+    }
+
+    function initFamilyCharts() {
+      const families = Object.keys(familySummary).slice(0, 18);
+      const data = families.map(f => num(familySummary[f].avg));
+      if (familyBarChart) familyBarChart.destroy();
+      familyBarChart = new Chart(document.getElementById("familyBarChart"), {
+        type: "bar",
+        data: { labels: families, datasets: [{ label: "Family average score", data, backgroundColor: cyan }] },
+        options: chartOptions({ scales: { x: { ticks: { color: chartTextColor, maxRotation: 65, minRotation: 35 }, grid: { color: gridColor } }, y: { ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 0, suggestedMax: 100 } } })
+      });
+      updateFamilyRadarChart();
+    }
+
+    function updateFamilyRadarChart() {
+      const family = document.getElementById("familyProfileSelect").value || Object.keys(familySummary)[0];
+      const row = familySummary[family] || {};
+      if (familyRadarChart) familyRadarChart.destroy();
+      familyRadarChart = new Chart(document.getElementById("familyRadarChart"), {
+        type: "radar",
+        data: { labels: skills.map(s => s.label), datasets: [{ label: family, data: skills.map(s => num(row[s.key])), borderColor: "#2563eb", backgroundColor: "rgba(37,99,235,0.14)", pointRadius: 4 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: chartTextColor } } }, scales: { r: { min: 0, max: 100, grid: { color: gridColor }, angleLines: { color: gridColor }, pointLabels: { color: chartTextColor }, ticks: { color: chartTextColor, backdropColor: "transparent" } } } }
+      });
+    }
+
+    function initTypeComparisonChart() {
+      const grouped = { "Open-source": [], "Proprietary": [] };
+      models.forEach(m => { if (grouped[m.type]) grouped[m.type].push(m); });
+      const datasetFor = type => skills.map(s => {
+        const rows = grouped[type];
+        return rows.length ? Math.round(rows.reduce((a, r) => a + num(r[s.key]), 0) / rows.length * 10) / 10 : 0;
+      });
+      if (typeComparisonChart) typeComparisonChart.destroy();
+      typeComparisonChart = new Chart(document.getElementById("typeComparisonChart"), {
+        type: "bar",
+        data: { labels: skills.map(s => s.label), datasets: [ { label: "Open-source", data: datasetFor("Open-source"), backgroundColor: cyan }, { label: "Proprietary", data: datasetFor("Proprietary"), backgroundColor: fuchsia } ] },
+        options: chartOptions()
+      });
+    }
+
+    function initTimelineScatterChart() {
+      const validRows = timelineRows.filter(r => (r.monthIndex ?? monthIndex(r.time)) !== null);
+      const open = validRows.filter(r => r.type === "Open-source").map(r => ({ x: r.monthIndex ?? monthIndex(r.time), y: num(r.avg), label: r.name, date: r.time }));
+      const prop = validRows.filter(r => r.type === "Proprietary").map(r => ({ x: r.monthIndex ?? monthIndex(r.time), y: num(r.avg), label: r.name, date: r.time }));
+      const allX = validRows.map(r => r.monthIndex ?? monthIndex(r.time));
+      const minX = Math.min(...allX);
+      const maxX = Math.max(...allX);
+      if (timelineScatterChart) timelineScatterChart.destroy();
+      timelineScatterChart = new Chart(document.getElementById("timelineScatterChart"), {
+        type: "scatter",
+        data: { datasets: [ { label: "Open-source", data: open, backgroundColor: cyan }, { label: "Proprietary", data: prop, backgroundColor: fuchsia } ] },
+        options: chartOptions({
+          plugins: {
+            legend: { labels: { color: chartTextColor } },
+            tooltip: { callbacks: { label: ctx => `${ctx.raw.label}: ${ctx.raw.date || monthLabelFromIndex(ctx.raw.x)}, avg ${ctx.raw.y}` } }
+          },
+          scales: {
+            x: {
+              type: "linear",
+              min: minX - 1,
+              max: maxX + 1,
+              title: { display: true, text: "Release month", color: chartTextColor },
+              ticks: { color: chartTextColor, callback: value => monthLabelFromIndex(Number(value)), maxTicksLimit: 10 },
+              grid: { color: gridColor }
+            },
+            y: { title: { display: true, text: "Average score", color: chartTextColor }, ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 0, suggestedMax: 100 }
+          }
+        })
+      });
+    }
+
+    const weights = { generalVQA: 3, ocr: 3, chartDoc: 3, spatial: 3, mathScience: 3, knowledge: 3 };
+    function weightedScore(m) {
+      const total = Object.values(weights).reduce((a, b) => a + b, 0) || 1;
+      return Math.round(skills.reduce((sum, s) => sum + num(m[s.key]) * weights[s.key], 0) / total);
+    }
+
+    function initWeightControls() {
+      const container = document.getElementById("weightControls");
+      container.innerHTML = "";
+      skills.forEach(s => {
+        const row = document.createElement("div");
+        row.className = "rounded-2xl border border-white/10 bg-white/5 p-4";
+        row.innerHTML = `<div class="flex justify-between mb-3"><span class="font-semibold">${s.label}</span><span class="text-cyan-200 font-bold" id="weight-${s.key}">3</span></div><input type="range" min="0" max="5" value="3" class="w-full" id="slider-${s.key}" />`;
+        container.appendChild(row);
+        row.querySelector("input").addEventListener("input", e => { weights[s.key] = Number(e.target.value); document.getElementById(`weight-${s.key}`).textContent = e.target.value; updateCustomRanking(); });
+      });
+    }
+
+    function updateCustomRanking() {
+      const rows = models.map(m => ({ ...m, custom: weightedScore(m) })).sort((a, b) => b.custom - a.custom).slice(0, 8);
+      if (!rows.length) return;
+      document.getElementById("recommendedModel").textContent = rows[0].name;
+      document.getElementById("customRanking").innerHTML = rows.map((m, idx) => `<div class="flex items-center gap-3"><span class="w-7 text-slate-400">#${idx + 1}</span><div class="flex-1 h-3 rounded-full bg-white/10 overflow-hidden"><div
+  class="h-full transition-all rounded-full"
+  style="width:${m.custom}%; background:${recommendationBarColor(idx)};"
+></div></div><span class="w-32 text-sm font-semibold truncate">${m.name}</span><span class="w-10 text-right text-cyan-200 font-bold">${m.custom}</span></div>`).join("");
+    }
+
+    function initScatterChart() {
+      const open = models.filter(m => m.type === "Open-source" && m.size).map(m => ({ x: m.size, y: safeAvg(m), label: m.name }));
+      const prop = models.filter(m => m.type === "Proprietary" && m.size).map(m => ({ x: m.size, y: safeAvg(m), label: m.name }));
+      if (scatterChart) scatterChart.destroy();
+      scatterChart = new Chart(document.getElementById("scatterChart"), {
+        type: "scatter",
+        data: { datasets: [ { label: "Open-source", data: open, backgroundColor: cyan }, { label: "Proprietary", data: prop, backgroundColor: fuchsia } ] },
+        options: chartOptions({ plugins: { legend: { labels: { color: chartTextColor } }, tooltip: { callbacks: { label: ctx => `${ctx.raw.label}: ${ctx.raw.x}B params, avg ${ctx.raw.y}` } } }, scales: { x: { title: { display: true, text: "Parameters (billions)", color: chartTextColor }, ticks: { color: chartTextColor }, grid: { color: gridColor } }, y: { title: { display: true, text: "Average score", color: chartTextColor }, ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 0, suggestedMax: 100 } } })
+      });
+    }
+
+    function initCoverageChart() {
+      const rows = [...models].sort((a, b) => num(b.num_benchmarks) - num(a.num_benchmarks)).slice(0, 30);
+      if (coverageChart) coverageChart.destroy();
+      coverageChart = new Chart(document.getElementById("coverageChart"), {
+        type: "bar",
+        data: { labels: rows.map(r => r.name), datasets: [{ label: "Number of reported benchmarks", data: rows.map(r => num(r.num_benchmarks)), backgroundColor: violet }] },
+        options: chartOptions({ indexAxis: "y", scales: { x: { ticks: { color: chartTextColor }, grid: { color: gridColor } }, y: { ticks: { color: chartTextColor, autoSkip: false }, grid: { color: gridColor } } } })
+      });
+    }
+
+    function countBy(rows, key) {
+      return rows.reduce((acc, row) => {
+        const value = row[key] || "Unknown";
+        acc[value] = (acc[value] || 0) + 1;
+        return acc;
+      }, {});
+    }
+
+    function makeBins(values, binSize, minValue = 0, maxValue = 100) {
+      const bins = [];
+      for (let start = minValue; start < maxValue; start += binSize) {
+        bins.push({ label: `${start}-${start + binSize}`, count: 0, start });
+      }
+      values.forEach(v => {
+        if (!Number.isFinite(v)) return;
+        const clamped = Math.max(minValue, Math.min(maxValue - 0.0001, v));
+        const idx = Math.floor((clamped - minValue) / binSize);
+        if (bins[idx]) bins[idx].count += 1;
+      });
+      return bins;
+    }
+
+    function initDistributionCharts() {
+      const typeCounts = countBy(models, "type");
+      if (typePieChart) typePieChart.destroy();
+      typePieChart = new Chart(document.getElementById("typePieChart"), {
+        type: "pie",
+        data: {
+          labels: Object.keys(typeCounts),
+          datasets: [{ data: Object.values(typeCounts), backgroundColor: [cyan, fuchsia, violet, amber] }]
+        },
+        options: chartOptions({ scales: {} })
+      });
+
+      const familyCounts = countBy(models, "family");
+      const sortedFamilies = Object.entries(familyCounts).sort((a, b) => b[1] - a[1]);
+      const topFamilies = sortedFamilies.slice(0, 7);
+      const otherCount = sortedFamilies.slice(7).reduce((sum, [, c]) => sum + c, 0);
+      if (otherCount > 0) topFamilies.push(["Other", otherCount]);
+      if (familyPieChart) familyPieChart.destroy();
+      familyPieChart = new Chart(document.getElementById("familyPieChart"), {
+        type: "pie",
+        data: {
+          labels: topFamilies.map(x => x[0]),
+          datasets: [{ data: topFamilies.map(x => x[1]), backgroundColor: [cyan, fuchsia, violet, amber, emerald, rose, "rgba(14,165,233,0.55)", "rgba(100,116,139,0.55)"] }]
+        },
+        options: chartOptions({ scales: {} })
+      });
+
+      const scoreBins = makeBins(models.map(safeAvg), 10, 0, 100);
+      if (scoreHistogramChart) scoreHistogramChart.destroy();
+      scoreHistogramChart = new Chart(document.getElementById("scoreHistogramChart"), {
+        type: "bar",
+        data: { labels: scoreBins.map(b => b.label), datasets: [{ label: "Models", data: scoreBins.map(b => b.count), backgroundColor: cyan }] },
+        options: chartOptions({ scales: { x: { ticks: { color: chartTextColor }, grid: { color: gridColor } }, y: { ticks: { color: chartTextColor, precision: 0 }, grid: { color: gridColor }, beginAtZero: true } } })
+      });
+
+      const sizeValues = models.map(m => m.size).filter(v => Number.isFinite(v));
+      const maxSize = Math.max(20, Math.ceil(Math.max(...sizeValues, 20) / 20) * 20);
+      const sizeBins = makeBins(sizeValues, Math.max(5, Math.ceil(maxSize / 8)), 0, maxSize);
+      if (sizeHistogramChart) sizeHistogramChart.destroy();
+      sizeHistogramChart = new Chart(document.getElementById("sizeHistogramChart"), {
+        type: "bar",
+        data: { labels: sizeBins.map(b => b.label), datasets: [{ label: "Models", data: sizeBins.map(b => b.count), backgroundColor: amber }] },
+        options: chartOptions({ scales: { x: { title: { display: true, text: "Parameters (B)", color: chartTextColor }, ticks: { color: chartTextColor }, grid: { color: gridColor } }, y: { ticks: { color: chartTextColor, precision: 0 }, grid: { color: gridColor }, beginAtZero: true } } })
+      });
+
+      const gapBins = makeBins(models.map(safeGap), 5, 0, 60);
+      if (skillGapHistogramChart) skillGapHistogramChart.destroy();
+      skillGapHistogramChart = new Chart(document.getElementById("skillGapHistogramChart"), {
+        type: "bar",
+        data: { labels: gapBins.map(b => b.label), datasets: [{ label: "Models", data: gapBins.map(b => b.count), backgroundColor: emerald }] },
+        options: chartOptions({ scales: { x: { ticks: { color: chartTextColor }, grid: { color: gridColor } }, y: { ticks: { color: chartTextColor, precision: 0 }, grid: { color: gridColor }, beginAtZero: true } } })
+      });
+    }
+
+    function initDrilldownControls() {
+      updateDrillBenchmarkOptions();
+      updateDrilldownCharts();
+    }
+
+    function updateDrillBenchmarkOptions() {
+      const modelName = document.getElementById("drillModel").value;
+      const benchSelect = document.getElementById("drillBenchmark");
+      benchSelect.innerHTML = "";
+      const benchmarkNames = Object.keys(details[modelName]?.benchmarks || {});
+      benchmarkNames.forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        benchSelect.appendChild(option);
+      });
+    }
+
+    function updateMetaCard(modelName) {
+      const entry = details[modelName];
+      const m = models.find(x => x.name === modelName) || {};
+      const meta = entry?.meta || {};
+      document.getElementById("modelMetaCard").innerHTML = `
+        <h3 class="text-2xl font-bold mb-4">${modelName}</h3>
+        <div class="space-y-3 text-sm text-slate-300">
+          <p><span class="text-white font-semibold">Family:</span> ${meta.family || m.family || "Unknown"}</p>
+          <p><span class="text-white font-semibold">Type:</span> ${meta.type || m.type || "Unknown"}</p>
+          <p><span class="text-white font-semibold">Parameters:</span> ${meta.parameters || m.size || "Unknown"}</p>
+          <p><span class="text-white font-semibold">Org:</span> ${meta.org || m.org || "Unknown"}</p>
+          <p><span class="text-white font-semibold">Release:</span> ${meta.time || m.time || "Unknown"}</p>
+          <p><span class="text-white font-semibold">Language model:</span> ${meta.language_model || m.language_model || "Unknown"}</p>
+          <p><span class="text-white font-semibold">Vision model:</span> ${meta.vision_model || m.vision_model || "Unknown"}</p>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <div class="mini-pill rounded-2xl p-3"><div class="text-cyan-200 text-2xl font-black">${safeAvg(m).toFixed(1)}</div><div class="text-slate-400 text-xs">avg score</div></div>
+          <div class="mini-pill rounded-2xl p-3"><div class="text-fuchsia-200 text-2xl font-black">${safeGap(m).toFixed(1)}</div><div class="text-slate-400 text-xs">skill gap</div></div>
+        </div>
+      `;
+    }
+
+    function updateDrilldownCharts() {
+      const modelName = document.getElementById("drillModel").value;
+      const benchmarkName = document.getElementById("drillBenchmark").value;
+      updateMetaCard(modelName);
+      const subscores = details[modelName]?.benchmarks?.[benchmarkName] || {};
+      let entries = Object.entries(subscores).filter(([k, v]) => Number.isFinite(Number(v)) && k.toLowerCase() !== "overall (official)");
+      entries.sort((a, b) => Number(b[1]) - Number(a[1]));
+      const barEntries = entries.slice(0, 25);
+      const radarEntries = entries.slice(0, 8);
+
+      if (drillBarChart) drillBarChart.destroy();
+      drillBarChart = new Chart(document.getElementById("drillBarChart"), {
+        type: "bar",
+        data: { labels: barEntries.map(e => e[0]), datasets: [{ label: benchmarkName || "Benchmark", data: barEntries.map(e => Number(e[1])), backgroundColor: cyan }] },
+        options: chartOptions({ indexAxis: "y", scales: { x: { ticks: { color: chartTextColor }, grid: { color: gridColor }, suggestedMin: 0, suggestedMax: 100 }, y: { ticks: { color: chartTextColor, autoSkip: false }, grid: { color: gridColor } } } })
+      });
+
+      if (drillRadarChart) drillRadarChart.destroy();
+      drillRadarChart = new Chart(document.getElementById("drillRadarChart"), {
+        type: "radar",
+        data: { labels: radarEntries.map(e => e[0]), datasets: [{ label: `${modelName} — ${benchmarkName}`, data: radarEntries.map(e => Number(e[1])), borderColor: "#0d9488", backgroundColor: "rgba(13,148,136,0.14)", pointRadius: 4 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: chartTextColor } } }, scales: { r: { min: 0, max: 100, grid: { color: gridColor }, angleLines: { color: gridColor }, pointLabels: { color: chartTextColor }, ticks: { color: chartTextColor, backdropColor: "transparent" } } } }
+      });
     }
 
     function addListeners() {
@@ -541,32 +977,41 @@
         });
       });
       ["modelA", "modelB", "modelC"].forEach(id => document.getElementById(id).addEventListener("change", updateRadarChart));
+      document.getElementById("familyProfileSelect").addEventListener("change", updateFamilyRadarChart);
+      document.getElementById("drillModel").addEventListener("change", () => { updateDrillBenchmarkOptions(); updateDrilldownCharts(); });
+      document.getElementById("drillBenchmark").addEventListener("change", updateDrilldownCharts);
     }
 
     function initAnimations() {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) entry.target.classList.add("show");
-        });
-      }, { threshold: 0.15 });
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("show"); }), { threshold: 0.15 });
       document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
-        await loadCSVData();
-
+      try {
+        await loadData();
         initSkillCards();
+        initSummaryCards();
         populateDropdowns();
         initTrendChart();
         updateRankingChart();
         updateRadarChart();
+        initFamilyCharts();
+        initTypeComparisonChart();
+        initTimelineScatterChart();
         initWeightControls();
         updateCustomRanking();
         initScatterChart();
+        initCoverageChart();
+        initDistributionCharts();
+        initDrilldownControls();
         addListeners();
         initAnimations();
+      } catch (error) {
+        console.error(error);
+        document.body.insertAdjacentHTML("afterbegin", `<div class="relative z-50 m-4 rounded-xl bg-red-500/20 border border-red-400/40 p-4 text-red-100">Could not load visualization data. Make sure data.csv, details.json, family_summary.json, and timeline.csv are in the same folder as index.html. Error: ${error.message}</div>`);
+      }
     });
-
   </script>
 </body>
 </html>
